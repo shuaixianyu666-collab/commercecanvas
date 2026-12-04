@@ -1,0 +1,296 @@
+{
+  "request": {
+    "category": "vase",
+    "material_family": "ceramic",
+    "usage": "tabletop",
+    "currency": "USD",
+    "min_price": 1000,
+    "max_price": 1100,
+    "limit": 3,
+    "prefer_minimalist": true,
+    "allow_sets": true
+  },
+  "expected_exit_code": 0,
+  "response": {
+    "schema_version": "1.0",
+    "tool": "recommend_products",
+    "status": "no_match",
+    "request": {
+      "limit": 3,
+      "prefer_minimalist": true,
+      "allow_sets": true,
+      "category": "vase",
+      "material_family": "ceramic",
+      "usage": "tabletop",
+      "currency": "USD",
+      "min_price": 1000,
+      "max_price": 1100
+    },
+    "data": {
+      "status": "no_match",
+      "criteria": {
+        "min_price": 1000,
+        "max_price": 1100,
+        "currency": "USD",
+        "category": "vase",
+        "material_family": "ceramic_including_porcelain_stoneware",
+        "usage": "tabletop_or_countertop",
+        "limit": 3,
+        "minimalist": "preferred_not_required",
+        "sets_allowed": true
+      },
+      "ranking": [
+        "explicit_minimalist_evidence_first",
+        "listing_price_ascending_tiebreaker_not_unit_value",
+        "product_id"
+      ],
+      "input_count": 30,
+      "eligible_count": 0,
+      "selected_count": 0,
+      "recommendations": [],
+      "audit": [
+        {
+          "product_id": "B07WWH4TXH",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B094X9LXFK",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B08KQH7BX7",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B0BLZLPZCB",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B0982NMFNY",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B01N1MCSUV",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B0BKZ6V7ZM",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B09FPPKWRV",
+          "eligible": false,
+          "reasons": [
+            "price_missing_or_invalid",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B091NJTB57",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B091YVSN27",
+          "eligible": false,
+          "reasons": [
+            "category_or_identity_not_confirmed",
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B09Z2CNHCS",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B08QXFJCPP",
+          "eligible": false,
+          "reasons": [
+            "category_or_identity_not_confirmed",
+            "price_outside_range",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B08KMNHCB3",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B09XRDZXCJ",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B07G5G1Q9W",
+          "eligible": false,
+          "reasons": [
+            "price_missing_or_invalid",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B0B92NYZH7",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range",
+            "wall_decor_title_and_tabletop_details_need_review"
+          ]
+        },
+        {
+          "product_id": "B07DGJ9JWY",
+          "eligible": false,
+          "reasons": [
+            "price_missing_or_invalid",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B0B9KQRHPG",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range",
+            "multiple_pieces_without_explicit_set_title"
+          ]
+        },
+        {
+          "product_id": "B000F4BT06",
+          "eligible": false,
+          "reasons": [
+            "price_missing_or_invalid",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B0B3P3L7W3",
+          "eligible": false,
+          "reasons": [
+            "category_or_identity_not_confirmed",
+            "price_outside_range",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B01N9KJ50Q",
+          "eligible": false,
+          "reasons": [
+            "price_missing_or_invalid",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B07DFQ65W5",
+          "eligible": false,
+          "reasons": [
+            "price_missing_or_invalid"
+          ]
+        },
+        {
+          "product_id": "B0BR2M5M9N",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B0B513Z82M",
+          "eligible": false,
+          "reasons": [
+            "category_or_identity_not_confirmed",
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B08BP2CX3L",
+          "eligible": false,
+          "reasons": [
+            "category_or_identity_not_confirmed",
+            "price_missing_or_invalid",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B00S5O10C0",
+          "eligible": false,
+          "reasons": [
+            "price_missing_or_invalid"
+          ]
+        },
+        {
+          "product_id": "B016NC09VS",
+          "eligible": false,
+          "reasons": [
+            "price_missing_or_invalid"
+          ]
+        },
+        {
+          "product_id": "B00ECDJR0U",
+          "eligible": false,
+          "reasons": [
+            "price_missing_or_invalid",
+            "tabletop_evidence_missing"
+          ]
+        },
+        {
+          "product_id": "B09PML516Q",
+          "eligible": false,
+          "reasons": [
+            "price_outside_range"
+          ]
+        },
+        {
+          "product_id": "B07Q49G8Q4",
+          "eligible": false,
+          "reasons": [
+            "price_missing_or_invalid",
+            "tabletop_evidence_missing"
+          ]
+        }
+      ]
+    },
+    "provenance": {
+      "dataset": "Amazon Reviews 2023",
+      "dataset_url": "https://amazon-reviews-2023.github.io/",
+      "snapshot_id": "home-kitchen-ceramic-vases-30-20261203-v1",
+      "catalog_sha256": "b8b8ffdebedc99697be6206bc62f416ae0a7caf3917224f295f1afdfc5610afe",
+      "record_count": 30,
+      "data_mode": "historical_dataset",
+      "sampling": "first_30_keyword_matches_in_downloaded_prefix_not_representative",
+      "source_integrity": "complete_JSONL_records_from_partial_gzip; full_archive_CRC_not_verified"
+    },
+    "error": null
+  }
+}

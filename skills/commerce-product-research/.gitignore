@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# Local research sample: keep out of automatic public source uploads.
+/assets/products.json
+/assets/manifest.json

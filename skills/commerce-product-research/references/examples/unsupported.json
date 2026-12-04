@@ -1,0 +1,26 @@
+{
+  "request": {
+    "category": "bag",
+    "material_family": "ceramic",
+    "usage": "tabletop",
+    "currency": "USD",
+    "min_price": 15,
+    "max_price": 40,
+    "limit": 3,
+    "prefer_minimalist": true,
+    "allow_sets": true
+  },
+  "expected_exit_code": 2,
+  "response": {
+    "schema_version": "1.0",
+    "tool": "recommend_products",
+    "status": "error",
+    "request": null,
+    "data": null,
+    "provenance": null,
+    "error": {
+      "code": "UNSUPPORTED_REQUEST",
+      "message": "category currently supports only vase."
+    }
+  }
+}

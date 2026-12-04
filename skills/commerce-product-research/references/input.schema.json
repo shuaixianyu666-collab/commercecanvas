@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "recommend_products input v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "category",
+    "material_family",
+    "usage",
+    "currency",
+    "min_price",
+    "max_price"
+  ],
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "vase"
+      ]
+    },
+    "material_family": {
+      "type": "string",
+      "enum": [
+        "ceramic"
+      ]
+    },
+    "usage": {
+      "type": "string",
+      "enum": [
+        "tabletop"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "USD"
+      ]
+    },
+    "min_price": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_price": {
+      "type": "number",
+      "minimum": 0
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "default": 3
+    },
+    "prefer_minimalist": {
+      "type": "boolean",
+      "default": true
+    },
+    "allow_sets": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "description": "max_price >= min_price is checked by the tool. Finite JSON numbers only."
+}
