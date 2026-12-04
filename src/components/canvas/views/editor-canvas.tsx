@@ -294,21 +294,14 @@ const TextNode = ({
   const { scaleX, scaleY } = getScaleWithFlip(block);
 
   return (
-    <KonvaText
+    <Group
       id={blockNodeId(block.id)}
       name="canvas-node"
       x={block.x}
       y={block.y}
       width={block.width}
       height={block.height}
-      text={block.text}
-      fill={block.color}
-      fontSize={block.fontSize}
-      fontFamily={block.font.family}
-      fontStyle={block.font.weight === "400" ? "normal" : "bold"}
-      letterSpacing={block.letterSpacing}
-      lineHeight={block.lineHeight / block.fontSize}
-      align={block.textAlign}
+
       rotation={block.rotation ?? 0}
       opacity={getOpacity(block.opacity)}
       visible={isBlockVisible(block)}
@@ -325,8 +318,30 @@ const TextNode = ({
         onDragEnd({ x: node.x(), y: node.y() });
       }}
       listening
-      perfectDrawEnabled={false}
-    />
+    >
+      {block.background && (
+        <Rect
+          width={block.width}
+          height={block.height}
+          fill={block.background}
+          cornerRadius={getCornerRadius(block)}
+          listening={false}
+        />
+      )}
+      <KonvaText
+        width={block.width}
+        height={block.height}
+        text={block.text}
+        fill={block.color}
+        fontSize={block.fontSize}
+        fontFamily={block.font.family}
+        fontStyle={block.font.weight === "400" ? "normal" : "bold"}
+        letterSpacing={block.letterSpacing}
+        lineHeight={block.lineHeight / block.fontSize}
+        align={block.textAlign}
+        listening={false}
+      />
+    </Group>
   );
 };
 

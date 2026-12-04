@@ -48,3 +48,8 @@ next-env.d.ts
 .eve/
 .workflow-data/
 .output/
+
+# CommerceCanvas local artifacts
+/node_modules.*-backup/
+*.log
+/.pnpm-store/

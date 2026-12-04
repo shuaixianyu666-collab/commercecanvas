@@ -1,0 +1,11 @@
+{
+  "category": "vase",
+  "material_family": "ceramic",
+  "usage": "tabletop",
+  "currency": "USD",
+  "min_price": 15,
+  "max_price": 40,
+  "limit": 3,
+  "prefer_minimalist": true,
+  "allow_sets": true
+}

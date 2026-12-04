@@ -1,3 +1,9 @@
+# 商绘智界 CommerceCanvas
+
+基于华为云 AgentArts 的跨境电商选品与视觉创作助手。团队运行与接入说明见 [团队协作](docs/team-workflow.md)。
+
+以下为上游 AI Canvas 的项目说明。
+
 # AI Canvas
 
 <img width="2400" height="1260" alt="AI Canvas" src="https://github.com/user-attachments/assets/17abde19-05d3-45b9-8758-d2727b840548" />
