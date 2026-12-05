@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>商绘智界 · Vision Studio &amp; AgentArts Hub</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Service & Auth Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="brand">
+          <svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="22" height="22" rx="4" stroke="currentColor" stroke-width="1.75" />
+            <rect x="6.5" y="6.5" width="7" height="7" rx="1.5" fill="var(--accent)" />
+            <path d="M16 7H19.5V19.5H7V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-title">商绘智界</span>
+            <span class="brand-subtitle">Vision Studio &amp; AgentArts Hub</span>
+          </div>
+        </div>
+
+        <div class="service-telemetry" aria-label="服务状态与引擎信息">
+          <div class="status-chip" id="healthStatusChip" title="后端健康检查状态">
+            <span class="dot dot-pending" id="healthDot"></span>
+            <span id="healthStatusText">检测中</span>
+          </div>
+          <div class="engine-chip" id="defaultEngineChip" title="当前默认图像引擎与模型">
+            <span class="chip-label">DEFAULT</span>
+            <span class="mono" id="defaultEngineText">-- / --</span>
+          </div>
+          <div class="provider-lights" id="providerLights" aria-label="Provider 就绪状态">
+            <!-- Populated dynamically from /api/v1/vision/providers -->
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="auth-box" id="authBox">
+          <label for="apiKeyInput" class="auth-label">X-API-Key</label>
+          <div class="auth-input-wrap">
+            <input
+              type="password"
+              id="apiKeyInput"
+              class="input input-compact mono"
+              placeholder="可选 · 存入 sessionStorage"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" class="btn-icon" id="toggleApiKeyVisBtn" title="显示/隐藏 API Key" aria-label="显示或隐藏 API Key">
+              <span id="apiKeyVisLabel">显</span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-compact" id="applyApiKeyBtn">应用</button>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-secondary btn-compact"
+          id="toggleHubBtn"
+          aria-expanded="true"
+          aria-controls="agentArtsHub"
+        >
+          AgentArts 中心
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-compact" id="refreshServiceBtn" title="刷新健康检查、引擎列表与历史资产">
+          刷新
+        </button>
+      </div>
+    </header>
+
+    <!-- 401 Auth Warning Banner (hidden by default) -->
+    <div class="auth-alert hidden" id="authAlertBanner" role="alert">
+      <div class="auth-alert-content">
+        <span class="badge badge-error">401 UNAUTHORIZED</span>
+        <span id="authAlertMessage">当前服务端已启用 VISION_API_KEY 鉴权保护。请在右上角输入有效 X-API-Key 并点击「应用」。</span>
+      </div>
+      <button type="button" class="btn btn-ghost btn-compact" id="dismissAuthAlertBtn">关闭</button>
+    </div>
+
+    <!-- Huawei Cloud AgentArts Integration Hub -->
+    <section class="hub-panel" id="agentArtsHub" aria-label="华为云 AgentArts 集成中心">
+      <div class="hub-grid">
+        <!-- Column 1: Dual-mode MCP Endpoints -->
+        <div class="hub-card">
+          <div class="hub-card-head">
+            <h2 class="hub-card-title">远程 MCP 双模接入</h2>
+            <span class="badge badge-neutral mono">JSON-RPC 2.0</span>
+          </div>
+          <div class="endpoint-list">
+            <div class="endpoint-row">
+              <span class="endpoint-tag">Streamable HTTP</span>
+              <code class="endpoint-url mono" id="mcpHttpUrl">--</code>
+              <button type="button" class="btn btn-ghost btn-xs" data-copy-target="mcpHttpUrl">复制</button>
+            </div>
+            <div class="endpoint-row">
+              <span class="endpoint-tag">SSE (防缓冲)</span>
+              <code class="endpoint-url mono" id="mcpSseUrl">--</code>
+              <button type="button" class="btn btn-ghost btn-xs" data-copy-target="mcpSseUrl">复制</button>
+            </div>
+          </div>
+          <div class="hub-actions">
+            <button type="button" class="btn btn-primary btn-compact" id="probeMcpBtn">
+              在线 MCP 握手与工具探测
+            </button>
+            <span class="mono muted-text" id="mcpSessionBadge">Session: 未握手</span>
+          </div>
+        </div>
+
+        <!-- Column 2: MCP Probe Result Visualizer -->
+        <div class="hub-card">
+          <div class="hub-card-head">
+            <h2 class="hub-card-title">MCP 探测结果</h2>
+            <span class="badge badge-neutral mono" id="mcpToolCountBadge">0 / 5 TOOLS</span>
+          </div>
+          <div class="mcp-tools-list" id="mcpToolsList">
+            <div class="empty-hint">点击左侧「在线 MCP 握手与工具探测」，将向 <code>POST /mcp</code> 发送 <code>initialize</code> + <code>tools/list</code> 并实时展示 5 个标准工具。</div>
+          </div>
+        </div>
+
+        <!-- Column 3: AgentArts OpenAPI 3.0.3 & HTTPS Compliance -->
+        <div class="hub-card">
+          <div class="hub-card-head">
+            <h2 class="hub-card-title">AgentArts OpenAPI 3.0.3</h2>
+            <span class="badge badge-neutral" id="httpsComplianceBadge">待校验</span>
+          </div>
+          <div class="compliance-meta">
+            <div class="meta-line">
+              <span class="meta-key">agentarts_server_url</span>
+              <code class="mono meta-val" id="agentArtsServerUrl">--</code>
+            </div>
+            <div class="meta-line">
+              <span class="meta-key">ref_image_base_url</span>
+              <code class="mono meta-val" id="refImageBaseUrl">--</code>
+            </div>
+            <div class="meta-line">
+              <span class="meta-key">合规说明</span>
+              <span class="meta-val" id="httpsComplianceNote">等待加载服务配置...</span>
+            </div>
+          </div>
+          <div class="hub-actions">
+            <button type="button" class="btn btn-secondary btn-compact" id="previewOpenApiBtn">预览 Schema</button>
+            <button type="button" class="btn btn-ghost btn-compact" id="copyOpenApiBtn">复制 JSON</button>
+            <button type="button" class="btn btn-ghost btn-compact" id="downloadOpenApiBtn">下载 3.0.3</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Studio Workspace -->
+    <main class="studio-main">
+      <!-- Left Control Rail: Product Context & Creation Controls -->
+      <aside class="control-rail" aria-label="商品上下文与创作控制">
+        <!-- Preset SKU Selector -->
+        <div class="panel-block">
+          <div class="block-header">
+            <h2 class="block-title">跨境电商预设 SKU</h2>
+            <span class="muted-text">一键填入</span>
+          </div>
+          <div class="sku-preset-grid" id="skuPresetGrid">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Product Context Form -->
+        <div class="panel-block">
+          <div class="block-header">
+            <h2 class="block-title">商品上下文</h2>
+            <span class="mono muted-text">SKU Context</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="productIdInput" class="field-label">商品 ID (product_id)</label>
+              <input type="text" id="productIdInput" class="input mono" placeholder="sku-earbuds-pro" />
+            </div>
+            <div class="field">
+              <label for="categoryInput" class="field-label">类目 (category)</label>
+              <input type="text" id="categoryInput" class="input" placeholder="Electronics" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="productNameInput" class="field-label">商品名称 (product_name) *</label>
+            <input type="text" id="productNameInput" class="input" placeholder="输入核心商品名称" required />
+          </div>
+
+          <div class="field">
+            <label for="sellingPointsInput" class="field-label">核心卖点 (selling_points，逗号分隔)</label>
+            <input type="text" id="sellingPointsInput" class="input" placeholder="45dB降噪, 40h续航, IPX5防水" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="targetMarketSelect" class="field-label">目标市场 (target_market)</label>
+              <select id="targetMarketSelect" class="input">
+                <option value="North America">North America (北美)</option>
+                <option value="Europe">Europe (欧洲)</option>
+                <option value="Japan &amp; Korea">Japan &amp; Korea (日韩)</option>
+                <option value="Southeast Asia">Southeast Asia (东南亚)</option>
+                <option value="Global">Global (全球通用)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stylePresetSelect" class="field-label">视觉风格 (style_preset)</label>
+              <select id="stylePresetSelect" class="input">
+                <option value="commercial_studio">commercial_studio</option>
+                <option value="minimalist_nordic">minimalist_nordic</option>
+                <option value="cinematic_warm">cinematic_warm</option>
+                <option value="high_contrast_editorial">high_contrast_editorial</option>
+                <option value="outdoor_natural">outdoor_natural</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Reference Image URL + Live Thumbnail Preview -->
+          <div class="field">
+            <label for="refImageUrlInput" class="field-label">参考图地址 (reference_image_url，支持相对路径)</label>
+            <input
+              type="text"
+              id="refImageUrlInput"
+              class="input mono"
+              placeholder="https://... 或相对路径 earbuds/front.png"
+              spellcheck="false"
+            />
+            <div class="ref-preview-bar" id="refPreviewBar">
+              <div class="ref-thumb-box" id="refThumbBox">
+                <img id="refThumbImg" class="hidden" alt="参考图实时预览" />
+                <span class="ref-thumb-placeholder" id="refThumbPlaceholder">无参考图</span>
+              </div>
+              <div class="ref-preview-info">
+                <div class="ref-preview-status" id="refPreviewStatus">未填写参考图（将执行文生图）</div>
+                <div class="ref-resolved-url mono" id="refResolvedUrl">--</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene Templates & Engine Controls -->
+        <div class="panel-block">
+          <div class="block-header">
+            <h2 class="block-title">场景模板与生成参数</h2>
+            <span class="mono muted-text" id="resolvedSizeHint">1024×1024</span>
+          </div>
+
+          <!-- 4 Scene Template Cards -->
+          <div class="field">
+            <span class="field-label">电商场景模板 (scene_type)</span>
+            <div class="template-grid" id="templateGrid" role="radiogroup" aria-label="电商场景模板">
+              <!-- Populated from /api/v1/vision/templates -->
+            </div>
+          </div>
+
+          <!-- 5 Aspect Ratios -->
+          <div class="field">
+            <span class="field-label">画幅比例 (aspect_ratio)</span>
+            <div class="ratio-group" id="aspectRatioGroup" role="radiogroup" aria-label="画幅比例">
+              <button type="button" class="ratio-btn active" data-ratio="1:1">1:1</button>
+              <button type="button" class="ratio-btn" data-ratio="3:2">3:2</button>
+              <button type="button" class="ratio-btn" data-ratio="16:9">16:9</button>
+              <button type="button" class="ratio-btn" data-ratio="2:3">2:3</button>
+              <button type="button" class="ratio-btn" data-ratio="9:16">9:16</button>
+            </div>
+          </div>
+
+          <!-- Provider & Model -->
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="providerSelect" class="field-label">生图引擎 (provider)</label>
+              <select id="providerSelect" class="input mono">
+                <option value="openai_compat">openai_compat</option>
+                <option value="volc_ark">volc_ark</option>
+                <option value="mock">mock</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="modelInput" class="field-label">模型名称 (model)</label>
+              <input type="text" id="modelInput" class="input mono" placeholder="gpt-image-2.6" />
+            </div>
+          </div>
+
+          <!-- User Prompt -->
+          <div class="field">
+            <label for="userPromptInput" class="field-label">补充创作指令 (user_prompt)</label>
+            <textarea
+              id="userPromptInput"
+              class="input textarea"
+              rows="3"
+              placeholder="例如：置于北欧胡桃木桌面，晨光从左侧45度斜射，保留清晰金属拉丝质感"
+            ></textarea>
+          </div>
+
+          <!-- Prompt Mode & Execution Switches -->
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="promptModeSelect" class="field-label">Prompt 模式 (prompt_mode)</label>
+              <select id="promptModeSelect" class="input mono">
+                <option value="structured">structured (Skill 规范)</option>
+                <option value="raw_baseline">raw_baseline (裸调对照)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waitTimeoutInput" class="field-label">软超时秒数 (wait_timeout)</label>
+              <input
+                type="number"
+                id="waitTimeoutInput"
+                class="input mono"
+                min="0"
+                max="120"
+                step="1"
+                value="25"
+              />
+            </div>
+          </div>
+
+          <div class="switch-list">
+            <label class="switch-row">
+              <input type="checkbox" id="fallbackCheckbox" checked />
+              <span>参考图拉取失败自动降级文生图 (<code>fallback_to_txt2img</code>)</span>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" id="asyncTaskCheckbox" />
+              <span>强制异步提交模式 (<code>POST /tasks</code> + 实时轮询防 504)</span>
+            </label>
+          </div>
+
+          <!-- Primary Action CTAs -->
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary btn-action" id="generateBtn">
+              生成视觉资产
+            </button>
+            <button type="button" class="btn btn-secondary btn-action" id="compareBtn">
+              三联对比评测
+            </button>
+          </div>
+          <div class="form-error hidden" id="formErrorBox" role="alert"></div>
+        </div>
+      </aside>
+
+      <!-- Right Main Canvas: Dual Views + History Gallery -->
+      <section class="canvas-stage" aria-label="视觉画布与协议检视">
+        <!-- View Switcher Bar -->
+        <div class="stage-header">
+          <div class="view-tabs" role="tablist" aria-label="画布视图切换">
+            <button
+              type="button"
+              class="view-tab active"
+              id="tabSingle"
+              role="tab"
+              aria-selected="true"
+              aria-controls="singleViewPanel"
+            >
+              单图精修与协议检视
+            </button>
+            <button
+              type="button"
+              class="view-tab"
+              id="tabCompare"
+              role="tab"
+              aria-selected="false"
+              aria-controls="compareViewPanel"
+            >
+              三联对比评测台
+            </button>
+          </div>
+
+          <div class="stage-status mono" id="stageStatusLine">就绪 · 等待生成指令</div>
+        </div>
+
+        <!-- Live Polling Progress Bar (shown when status === "running") -->
+        <div class="polling-banner hidden" id="pollingBanner" role="status" aria-live="polite">
+          <div class="polling-top">
+            <div class="polling-info">
+              <span class="dot dot-running"></span>
+              <strong>异步任务执行中</strong>
+              <code class="mono" id="pollingTaskId">--</code>
+              <span class="mono muted-text" id="pollingStats">第 1 次轮询 · 0.0s</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-xs" id="cancelPollBtn">停止轮询</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="pollingProgressBar"></div>
+          </div>
+        </div>
+
+        <!-- VIEW 1: Single Studio & Protocol Inspector -->
+        <div class="view-panel" id="singleViewPanel" role="tabpanel" aria-labelledby="tabSingle">
+          <div class="single-stage-card">
+            <div class="image-viewport" id="singleImageViewport">
+              <div class="viewport-empty" id="singleEmptyState">
+                <div class="empty-frame-mark"></div>
+                <p class="empty-title">尚未生成视觉资产</p>
+                <p class="empty-desc">在左侧选择预设 SKU 或填写商品信息，点击「生成视觉资产」即可在此查看成图与成员 C 画布协议。</p>
+              </div>
+              <img id="singleResultImg" class="stage-img hidden" alt="生成的电商视觉资产" />
+            </div>
+
+            <!-- Telemetry & Action Strip -->
+            <div class="asset-meta-bar" id="singleMetaBar">
+              <div class="badge-row" id="singleBadgeRow">
+                <span class="badge badge-neutral" id="metaStatusBadge">IDLE</span>
+                <span class="badge badge-neutral" id="metaRefBadge">未执行</span>
+                <span class="badge badge-warning hidden" id="metaFallbackBadge">REF_IMAGE_FALLBACK</span>
+                <span class="badge badge-neutral mono" id="metaSizeBadge">--</span>
+                <span class="badge badge-neutral mono" id="metaLatencyBadge">-- ms</span>
+                <span class="badge badge-neutral mono" id="metaEngineBadge">--</span>
+              </div>
+              <div class="asset-actions">
+                <button type="button" class="btn btn-ghost btn-compact" id="copyImageUrlBtn" disabled>复制链接</button>
+                <a class="btn btn-secondary btn-compact disabled" id="downloadSingleBtn" download="commerce-asset.png">下载 PNG</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inspector Sub-Tabs: Final Prompt & Member C Canvas JSON -->
+          <div class="inspector-card">
+            <div class="inspector-head">
+              <div class="inspector-tabs" role="tablist">
+                <button type="button" class="inspector-tab active" id="inspTabPrompt" role="tab" aria-selected="true">
+                  完整 Prompt (final_prompt)
+                </button>
+                <button type="button" class="inspector-tab" id="inspTabJson" role="tab" aria-selected="false">
+                  成员 C 画布协议 JSON
+                </button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-xs" id="copyInspectorBtn">复制当前内容</button>
+            </div>
+            <pre class="code-viewer mono" id="inspectorPromptView">等待生成结果...</pre>
+            <pre class="code-viewer mono hidden" id="inspectorJsonView">{}</pre>
+          </div>
+        </div>
+
+        <!-- VIEW 2: Tri-Pane Comparison Benchmark -->
+        <div class="view-panel hidden" id="compareViewPanel" role="tabpanel" aria-labelledby="tabCompare">
+          <div class="compare-grid">
+            <!-- Pane 1: Original Reference Image -->
+            <article class="compare-pane">
+              <header class="pane-head">
+                <div class="pane-title-group">
+                  <span class="pane-index mono">01</span>
+                  <h3 class="pane-title">原商品参考图</h3>
+                </div>
+                <span class="badge badge-neutral mono">Reference</span>
+              </header>
+              <div class="compare-viewport">
+                <img id="cmpRefImg" class="stage-img hidden" alt="原商品参考图" />
+                <div class="viewport-empty compact" id="cmpRefEmpty">未提供参考图</div>
+              </div>
+              <div class="pane-foot">
+                <code class="mono truncate-url" id="cmpRefUrl">--</code>
+              </div>
+            </article>
+
+            <!-- Pane 2: Raw Baseline -->
+            <article class="compare-pane">
+              <header class="pane-head">
+                <div class="pane-title-group">
+                  <span class="pane-index mono">02</span>
+                  <h3 class="pane-title">裸调 Baseline</h3>
+                </div>
+                <span class="badge badge-neutral mono">raw_baseline</span>
+              </header>
+              <div class="compare-viewport">
+                <img id="cmpRawImg" class="stage-img hidden" alt="裸调 Baseline 生成图" />
+                <div class="viewport-empty compact" id="cmpRawEmpty">等待对比评测</div>
+              </div>
+              <div class="pane-foot">
+                <div class="pane-metrics">
+                  <span class="badge badge-neutral mono" id="cmpRawLatency">-- ms</span>
+                  <span class="badge badge-neutral" id="cmpRawRefBadge">--</span>
+                  <a class="btn btn-ghost btn-xs disabled" id="cmpRawDownload" download="baseline.png">下载 PNG</a>
+                </div>
+                <details class="prompt-disclosure">
+                  <summary>查看 raw_baseline Prompt</summary>
+                  <pre class="mini-code mono" id="cmpRawPrompt">--</pre>
+                </details>
+              </div>
+            </article>
+
+            <!-- Pane 3: CommerceCanvas Skill (Structured) -->
+            <article class="compare-pane compare-pane-accent">
+              <header class="pane-head">
+                <div class="pane-title-group">
+                  <span class="pane-index mono accent-text">03</span>
+                  <h3 class="pane-title">CommerceCanvas Skill</h3>
+                </div>
+                <span class="badge badge-accent mono">structured</span>
+              </header>
+              <div class="compare-viewport">
+                <img id="cmpSkillImg" class="stage-img hidden" alt="CommerceCanvas Skill 生成图" />
+                <div class="viewport-empty compact" id="cmpSkillEmpty">等待对比评测</div>
+              </div>
+              <div class="pane-foot">
+                <div class="pane-metrics">
+                  <span class="badge badge-neutral mono" id="cmpSkillLatency">-- ms</span>
+                  <span class="badge badge-neutral" id="cmpSkillRefBadge">--</span>
+                  <a class="btn btn-secondary btn-xs disabled" id="cmpSkillDownload" download="skill-structured.png">下载 PNG</a>
+                </div>
+                <details class="prompt-disclosure">
+                  <summary>查看 structured Prompt</summary>
+                  <pre class="mini-code mono" id="cmpSkillPrompt">--</pre>
+                </details>
+              </div>
+            </article>
+          </div>
+
+          <!-- Prompt Diff Summary Card -->
+          <div class="diff-summary-card">
+            <div class="block-header">
+              <h3 class="block-title">Prompt 结构化增强差异摘要 (prompt_diff_summary)</h3>
+              <span class="mono muted-text" id="cmpDiffMeta">--</span>
+            </div>
+            <div class="diff-grid" id="cmpDiffGrid">
+              <div class="empty-hint">点击左侧「三联对比评测」后，此处将展示 Baseline 与 Skill 模式的 Prompt 工程差异指标。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Asset Gallery -->
+        <section class="gallery-section" aria-label="历史资产画廊">
+          <div class="block-header">
+            <div class="gallery-title-row">
+              <h2 class="block-title">历史资产画廊</h2>
+              <span class="badge badge-neutral mono" id="galleryCountBadge">0 项</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-xs" id="refreshGalleryBtn">刷新画廊</button>
+          </div>
+          <div class="gallery-grid" id="assetGalleryGrid">
+            <div class="empty-hint">暂无持久化历史资产。生成图片后将自动落盘并显示在此处，点击缩略图可回填检视。</div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- OpenAPI 3.0.3 Preview Modal -->
+  <div class="modal-backdrop hidden" id="openApiModal" role="dialog" aria-modal="true" aria-labelledby="openApiModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="openApiModalTitle">AgentArts OpenAPI 3.0.3 Schema</h2>
+          <p class="modal-subtitle mono" id="openApiModalMeta">/api/v1/vision/agentarts-schema · 零 anyOf / oneOf / null</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-compact" id="modalCopySchemaBtn">复制 JSON</button>
+          <button type="button" class="btn btn-primary btn-compact" id="modalDownloadSchemaBtn">下载文件</button>
+          <button type="button" class="btn btn-ghost btn-compact" id="closeModalBtn">关闭</button>
+        </div>
+      </div>
+      <pre class="modal-code mono" id="openApiModalCode">加载中...</pre>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
