@@ -109,3 +109,11 @@ Notes that make this actually work:
 - `src/components/canvas/` — the editor (`views/`, `controls/`, `hooks/`, `services/`, `utils/`); `views/editor-bottom-toolbar.tsx` is the `useEveAgent` bridge
 - `src/components/ui/` — shadcn base-vega components (Base UI `render` prop, not Radix `asChild`)
 - `CLAUDE.md` — conventions + command list · `README.md` — the human-facing tour
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

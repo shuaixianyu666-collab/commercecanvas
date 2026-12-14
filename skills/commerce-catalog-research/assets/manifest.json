@@ -1,0 +1,13 @@
+{
+  "catalog_version": "2026.12.0",
+  "schema_version": "1.0",
+  "data_mode": "synthetic",
+  "currency": "USD",
+  "product_count": 600,
+  "category_count": 20,
+  "files": {
+    "products.jsonl": "7536f626046fa5c863b2ab8f34aa05ee668eda8a1d1b80f3924ea630482249ab",
+    "categories.json": "05981aa2ac16d3438d6ea301683db17b7fa91f3408e0852b58c9a26093f914c1"
+  },
+  "source_manifest_sha256": "182208bd817f4f4f050fa5c129aba04bec1d710b025f062e982d41538bf2c4cd"
+}

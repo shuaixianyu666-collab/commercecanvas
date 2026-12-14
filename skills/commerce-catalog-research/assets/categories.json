@@ -1,0 +1,464 @@
+{
+  "categories": [
+    {
+      "category_id": "home-vase",
+      "path_zh": [
+        "家居",
+        "花瓶"
+      ],
+      "path_en": [
+        "Home",
+        "Vases"
+      ],
+      "name_zh": "花瓶",
+      "name_en": "Vases",
+      "aliases_zh": [
+        "花瓶",
+        "花器",
+        "插花瓶"
+      ],
+      "aliases_en": [
+        "vase",
+        "flower vase",
+        "decorative vase"
+      ]
+    },
+    {
+      "category_id": "home-planter",
+      "path_zh": [
+        "家居",
+        "花盆"
+      ],
+      "path_en": [
+        "Home",
+        "Planters"
+      ],
+      "name_zh": "花盆",
+      "name_en": "Planters",
+      "aliases_zh": [
+        "花盆",
+        "种植盆",
+        "绿植盆"
+      ],
+      "aliases_en": [
+        "planter",
+        "flower pot",
+        "plant pot"
+      ]
+    },
+    {
+      "category_id": "home-table-lamp",
+      "path_zh": [
+        "家居",
+        "台灯"
+      ],
+      "path_en": [
+        "Home",
+        "Table Lamps"
+      ],
+      "name_zh": "台灯",
+      "name_en": "Table Lamps",
+      "aliases_zh": [
+        "台灯",
+        "桌面灯",
+        "阅读灯"
+      ],
+      "aliases_en": [
+        "table lamp",
+        "desk lamp",
+        "reading lamp"
+      ]
+    },
+    {
+      "category_id": "home-storage-box",
+      "path_zh": [
+        "家居",
+        "收纳盒"
+      ],
+      "path_en": [
+        "Home",
+        "Storage Boxes"
+      ],
+      "name_zh": "收纳盒",
+      "name_en": "Storage Boxes",
+      "aliases_zh": [
+        "收纳盒",
+        "储物盒",
+        "整理箱"
+      ],
+      "aliases_en": [
+        "storage box",
+        "storage bin",
+        "organizer box"
+      ]
+    },
+    {
+      "category_id": "bags-commuter-backpack",
+      "path_zh": [
+        "箱包",
+        "通勤背包"
+      ],
+      "path_en": [
+        "Bags",
+        "Commuter Backpacks"
+      ],
+      "name_zh": "通勤背包",
+      "name_en": "Commuter Backpacks",
+      "aliases_zh": [
+        "通勤背包",
+        "通勤双肩包",
+        "电脑双肩包"
+      ],
+      "aliases_en": [
+        "commuter backpack",
+        "laptop backpack",
+        "daypack"
+      ]
+    },
+    {
+      "category_id": "bags-tote",
+      "path_zh": [
+        "箱包",
+        "托特包"
+      ],
+      "path_en": [
+        "Bags",
+        "Tote Bags"
+      ],
+      "name_zh": "托特包",
+      "name_en": "Tote Bags",
+      "aliases_zh": [
+        "托特包",
+        "手提包",
+        "帆布包"
+      ],
+      "aliases_en": [
+        "tote bag",
+        "carryall",
+        "shoulder tote"
+      ]
+    },
+    {
+      "category_id": "bags-travel-organizer",
+      "path_zh": [
+        "箱包",
+        "旅行收纳袋"
+      ],
+      "path_en": [
+        "Bags",
+        "Travel Organizers"
+      ],
+      "name_zh": "旅行收纳袋",
+      "name_en": "Travel Organizers",
+      "aliases_zh": [
+        "旅行收纳袋",
+        "打包袋",
+        "行李收纳袋"
+      ],
+      "aliases_en": [
+        "travel organizer",
+        "packing cube",
+        "luggage organizer"
+      ]
+    },
+    {
+      "category_id": "office-notebook",
+      "path_zh": [
+        "办公",
+        "笔记本"
+      ],
+      "path_en": [
+        "Office",
+        "Notebooks"
+      ],
+      "name_zh": "笔记本",
+      "name_en": "Notebooks",
+      "aliases_zh": [
+        "纸质笔记本",
+        "记事本",
+        "手账本"
+      ],
+      "aliases_en": [
+        "paper notebook",
+        "journal",
+        "notepad"
+      ]
+    },
+    {
+      "category_id": "office-mouse-pad",
+      "path_zh": [
+        "办公",
+        "鼠标垫"
+      ],
+      "path_en": [
+        "Office",
+        "Mouse Pads"
+      ],
+      "name_zh": "鼠标垫",
+      "name_en": "Mouse Pads",
+      "aliases_zh": [
+        "鼠标垫",
+        "桌垫",
+        "滑鼠垫"
+      ],
+      "aliases_en": [
+        "mouse pad",
+        "desk mat",
+        "mousepad"
+      ]
+    },
+    {
+      "category_id": "office-laptop-stand",
+      "path_zh": [
+        "办公",
+        "笔记本电脑支架"
+      ],
+      "path_en": [
+        "Office",
+        "Laptop Stands"
+      ],
+      "name_zh": "笔记本电脑支架",
+      "name_en": "Laptop Stands",
+      "aliases_zh": [
+        "笔记本电脑支架",
+        "笔记本支架",
+        "电脑增高架"
+      ],
+      "aliases_en": [
+        "laptop stand",
+        "laptop riser",
+        "notebook stand"
+      ]
+    },
+    {
+      "category_id": "kitchen-mug",
+      "path_zh": [
+        "厨房",
+        "马克杯"
+      ],
+      "path_en": [
+        "Kitchen",
+        "Mugs"
+      ],
+      "name_zh": "马克杯",
+      "name_en": "Mugs",
+      "aliases_zh": [
+        "马克杯",
+        "咖啡杯",
+        "水杯"
+      ],
+      "aliases_en": [
+        "mug",
+        "coffee mug",
+        "ceramic cup"
+      ]
+    },
+    {
+      "category_id": "kitchen-food-container",
+      "path_zh": [
+        "厨房",
+        "保鲜盒"
+      ],
+      "path_en": [
+        "Kitchen",
+        "Food Containers"
+      ],
+      "name_zh": "保鲜盒",
+      "name_en": "Food Containers",
+      "aliases_zh": [
+        "保鲜盒",
+        "便当盒",
+        "密封盒"
+      ],
+      "aliases_en": [
+        "food container",
+        "lunch box",
+        "storage container"
+      ]
+    },
+    {
+      "category_id": "kitchen-travel-cup",
+      "path_zh": [
+        "厨房",
+        "随行水杯"
+      ],
+      "path_en": [
+        "Kitchen",
+        "Travel Cups"
+      ],
+      "name_zh": "随行水杯",
+      "name_en": "Travel Cups",
+      "aliases_zh": [
+        "随行水杯",
+        "随行杯",
+        "运动水壶"
+      ],
+      "aliases_en": [
+        "travel cup",
+        "water bottle",
+        "tumbler"
+      ]
+    },
+    {
+      "category_id": "sports-yoga-mat",
+      "path_zh": [
+        "运动",
+        "瑜伽垫"
+      ],
+      "path_en": [
+        "Sports",
+        "Yoga Mats"
+      ],
+      "name_zh": "瑜伽垫",
+      "name_en": "Yoga Mats",
+      "aliases_zh": [
+        "瑜伽垫",
+        "健身垫",
+        "运动垫"
+      ],
+      "aliases_en": [
+        "yoga mat",
+        "exercise mat",
+        "fitness mat"
+      ]
+    },
+    {
+      "category_id": "sports-resistance-band",
+      "path_zh": [
+        "运动",
+        "弹力带"
+      ],
+      "path_en": [
+        "Sports",
+        "Resistance Bands"
+      ],
+      "name_zh": "弹力带",
+      "name_en": "Resistance Bands",
+      "aliases_zh": [
+        "弹力带",
+        "阻力带",
+        "训练带"
+      ],
+      "aliases_en": [
+        "resistance band",
+        "exercise band",
+        "fitness band"
+      ]
+    },
+    {
+      "category_id": "sports-jump-rope",
+      "path_zh": [
+        "运动",
+        "跳绳"
+      ],
+      "path_en": [
+        "Sports",
+        "Jump Ropes"
+      ],
+      "name_zh": "跳绳",
+      "name_en": "Jump Ropes",
+      "aliases_zh": [
+        "跳绳",
+        "健身绳",
+        "速度绳"
+      ],
+      "aliases_en": [
+        "jump rope",
+        "skipping rope",
+        "speed rope"
+      ]
+    },
+    {
+      "category_id": "pet-pet-bowl",
+      "path_zh": [
+        "宠物",
+        "宠物碗"
+      ],
+      "path_en": [
+        "Pet",
+        "Pet Bowls"
+      ],
+      "name_zh": "宠物碗",
+      "name_en": "Pet Bowls",
+      "aliases_zh": [
+        "宠物碗",
+        "狗碗",
+        "猫碗"
+      ],
+      "aliases_en": [
+        "pet bowl",
+        "dog bowl",
+        "cat bowl"
+      ]
+    },
+    {
+      "category_id": "pet-pet-brush",
+      "path_zh": [
+        "宠物",
+        "宠物梳"
+      ],
+      "path_en": [
+        "Pet",
+        "Pet Brushes"
+      ],
+      "name_zh": "宠物梳",
+      "name_en": "Pet Brushes",
+      "aliases_zh": [
+        "宠物梳",
+        "狗梳",
+        "猫梳"
+      ],
+      "aliases_en": [
+        "pet brush",
+        "dog brush",
+        "cat brush"
+      ]
+    },
+    {
+      "category_id": "bath-bath-towel",
+      "path_zh": [
+        "浴室",
+        "浴巾"
+      ],
+      "path_en": [
+        "Bath",
+        "Bath Towels"
+      ],
+      "name_zh": "浴巾",
+      "name_en": "Bath Towels",
+      "aliases_zh": [
+        "浴巾",
+        "洗澡巾",
+        "大毛巾"
+      ],
+      "aliases_en": [
+        "bath towel",
+        "bath sheet",
+        "shower towel"
+      ]
+    },
+    {
+      "category_id": "bath-bathroom-shelf",
+      "path_zh": [
+        "浴室",
+        "浴室置物架"
+      ],
+      "path_en": [
+        "Bath",
+        "Bathroom Shelves"
+      ],
+      "name_zh": "浴室置物架",
+      "name_en": "Bathroom Shelves",
+      "aliases_zh": [
+        "浴室置物架",
+        "浴室架",
+        "淋浴架"
+      ],
+      "aliases_en": [
+        "bathroom shelf",
+        "shower caddy",
+        "bathroom organizer"
+      ]
+    }
+  ]
+}

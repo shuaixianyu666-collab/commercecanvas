@@ -114,10 +114,10 @@ class JsonArgumentParser(argparse.ArgumentParser):
         raise ToolError('INVALID_INPUT', message)
 
 
-def main():
+def main(handler=run, make_envelope=envelope, description=__doc__):
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
-    parser = JsonArgumentParser(description=__doc__)
+    parser = JsonArgumentParser(description=description)
     parser.add_argument('--request-file', type=Path, help='Read JSON from a file; otherwise use stdin.')
     code = 0
     try:
@@ -130,13 +130,13 @@ def main():
         if len(content) > MAX_REQUEST_BYTES:
             raise ToolError('INVALID_INPUT', 'Request exceeds 16 KiB.')
         request = parse_json(content.decode('utf-8-sig'))
-        response = run(request)
+        response = handler(request)
     except ToolError as error:
         code = 3 if error.code == 'DATASET_UNAVAILABLE' else 2
-        response = envelope('error', error={'code': error.code, 'message': str(error)})
+        response = make_envelope('error', error={'code': error.code, 'message': str(error)})
     except (ValueError, UnicodeError, OSError, OverflowError):
         code = 2
-        response = envelope('error', error={'code': 'INVALID_INPUT',
+        response = make_envelope('error', error={'code': 'INVALID_INPUT',
                                            'message': 'Cannot read a valid UTF-8 JSON request.'})
     print(json.dumps(response, ensure_ascii=False, allow_nan=False))
     return code

@@ -26,7 +26,7 @@ Copy-Item 仅适用于尚无 .env.local 的新克隆。现有本地配置不要�
 
 ## 智果联调
 
-1. 从团队渠道取得同版本的 30 条清洗样本和 manifest，放入 skills/commerce-product-research/assets/。云端和本地使用相同快照。数据文件单独交付。
+1. 使用 `skills/commerce-product-research-v111/assets/` 中的清洗样本和 manifest。云端与本地必须校验同一快照摘要。旧目录已删除，不要恢复旧 Skill。
 2. 在 .env.local 填写 AgentArts 网关 HTTPS 地址、Managed Agent 运行时名称和入站 API Key。密钥由各成员通过团队授权取得。
 3. 用开发模式从回环地址打开页面。在 15–40 USD 选品后加入商品卡片，填写右侧创作要求并导出任务 JSON。无需云端联调时可用页面的本地演示区。
 4. 未安装样本时跳过依赖实际目录样本的测试，安装后运行完整测试。团队服务器部署需另行配置鉴权。

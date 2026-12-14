@@ -1,6 +1,28 @@
-import { resolveProducts } from "./resolve-products";
-import type { ResearchProduct } from "@/components/commerce/product-result";
-import { selectionRequest, parseFrame } from "@/components/commerce/cloud-contract";
+import { z } from "zod";
+import { extractCatalogResult } from "@/components/commerce/product-result";
+import type { CatalogProduct } from "@/components/commerce/product-result";
+import { selectionRequest } from "@/components/commerce/cloud-contract";
+
+const agentFrameSchema = z.object({
+  content: z.string().optional(),
+  error: z.unknown().optional(),
+  event_type: z.string(),
+});
+
+const agentQuery = (criteria: { max_price: number; min_price: number }) => {
+  const request = {
+    availability_filter: ["in_stock"],
+    budget: {
+      currency: "USD",
+      max_minor: Math.round(criteria.max_price * 100),
+      min_minor: Math.round(criteria.min_price * 100),
+    },
+    category_id: "home-vase",
+    intent: "select",
+    options: { limit: 3, sort: "unspecified" },
+  };
+  return `请使用 commerce-catalog-research Skill，实际执行 select 请求。请求必须完全为 ${JSON.stringify(request)}，不得修改预算、类目或库存条件，也不得编造结果。该目录是 synthetic 模拟商品数据，必须保留 status、data_mode、display_label、skill_version、tool、data.products、result_count、total_matches、provenance 和 error。每个商品保留 SIM 商品 ID、中文/英文名称、类别、整数美分价格、USD、演示库存、销售单位、属性和 source_ref。最终回复中必须包含且只包含一个 <catalog-result>…</catalog-result> 标记，标记内为 Skill 实际返回的单个原始 JSON 对象，不添加 Markdown 围栏。明确这是模拟商品 · 演示价格与库存，不代表真实商品、历史样本或实时市场数据。不要调用历史商品 Skill 或生图 Skill。`;
+};
 
 export const POST = async (request: Request) => {
   const url = new URL(request.url);
@@ -32,122 +54,158 @@ export const POST = async (request: Request) => {
   ) {
     return new Response("云端地址配置错误", { status: 503 });
   }
-  const criteria = {
-    ...input.data,
-    allow_sets: true,
-    category: "vase",
-    currency: "USD",
-    limit: 3,
-    material_family: "ceramic",
-    prefer_minimalist: true,
-    usage: "tabletop",
-  };
+
+  const criteria = input.data;
+  const endpoint = `${base.replace(/\/$/u, "")}/runtimes/${name}/invocations/v1/chat/completions`;
+  const encoder = new TextEncoder();
   const abort = new AbortController();
-  try {
-    const upstream = await fetch(
-      `${base.replace(/\/$/u, "")}/runtimes/${name}/invocations/v1/chat/completions`,
-      {
-        body: JSON.stringify({
-          query: `请使用 commerce-product-research 技能，创建新请求文件并实际执行 recommend_products.py，参数严格为 ${JSON.stringify(criteria)}。不得修改预算、替换技能或编造结果。中文报告真实退出码、status、商品ID、名称、历史标价、套装数量、证据、警告与来源。无匹配如实报告。这是30条Amazon Reviews 2023历史样本，不代表实时售价或市场趋势。最后必须输出唯一的 <commerce-result>{"status":"ok或no_match","product_ids":["仅填写实际脚本返回的推荐商品ID，保持顺序"],"min_price":${criteria.min_price},"max_price":${criteria.max_price},"snapshot_id":"home-kitchen-ceramic-vases-30-20261203-v1"}</commerce-result>。无匹配用空数组，执行错误不要输出该标记。`,
-        }),
-        headers: {
-          Accept: "text/event-stream",
-          Authorization: `Bearer ${key}`,
-          "Content-Type": "application/json",
-          "X-Hw-Agentarts-Session-Id": `commerce-${crypto.randomUUID()}`,
-        },
-        method: "POST",
-        redirect: "error",
-        signal: AbortSignal.any([request.signal, abort.signal, AbortSignal.timeout(180_000)]),
-      },
-    );
-    if (!upstream.ok || !upstream.body) {
-      return new Response(`云端调用失败（HTTP ${upstream.status}）`, { status: 502 });
-    }
-    const reader = upstream.body.getReader();
-    const encoder = new TextEncoder();
-    let cancelled = false;
-    const stream = new ReadableStream({
-      cancel() {
-        cancelled = true;
-        abort.abort();
-        return reader.cancel();
-      },
-      async start(controller) {
-        const emit = (value: { type: string; text?: string; products?: ResearchProduct[] }) => {
-          if (!cancelled) {
-            controller.enqueue(encoder.encode(`${JSON.stringify(value)}\n`));
+  const timeout = setTimeout(() => abort.abort(), 180_000);
+  const stream = new ReadableStream({
+    cancel() {
+      abort.abort();
+    },
+    // oxlint-disable-next-line complexity -- this stream coordinates one SSE request and its terminal outcomes.
+    async start(controller) {
+      let closed = false;
+      let finished = false;
+      let report = "";
+      const emit = (value: { type: string; text?: string; products?: CatalogProduct[] }) => {
+        if (!closed) {
+          controller.enqueue(encoder.encode(`${JSON.stringify(value)}\n`));
+        }
+      };
+      const finish = () => {
+        if (!finished) {
+          finished = true;
+          clearTimeout(timeout);
+          if (!closed) {
+            closed = true;
+            controller.close();
           }
-        };
+        }
+      };
+      const fail = (message: string) => {
+        emit({ text: message, type: "error" });
+        finish();
+      };
+
+      emit({ text: "正在调用智果主控 Agent 执行历史样本选品…", type: "status" });
+      request.signal.addEventListener(
+        "abort",
+        () => {
+          abort.abort();
+          finish();
+        },
+        { once: true },
+      );
+      try {
+        const upstream = await fetch(endpoint, {
+          body: JSON.stringify({ query: agentQuery(criteria) }),
+          headers: {
+            Accept: "text/event-stream",
+            Authorization: `Bearer ${key}`,
+            "Content-Type": "application/json",
+            "X-Hw-Agentarts-Session-Id": `commerce-${crypto.randomUUID()}`,
+          },
+          method: "POST",
+          redirect: "error",
+          signal: abort.signal,
+        });
+        if (!upstream.ok || !upstream.body) {
+          fail(`云端调用失败（HTTP ${upstream.status}）`);
+          return;
+        }
+        const reader = upstream.body.getReader();
         const decoder = new TextDecoder();
         let buffer = "";
-        let ended = false;
-        let report = "";
-        try {
-          emit({ text: "已连接智果，正在加载技能并执行筛选…", type: "status" });
-          while (!ended) {
-            const chunk = await reader.read();
-            if (chunk.done) {
-              break;
-            }
-            buffer += decoder.decode(chunk.value, { stream: true }).replaceAll("\r", "");
-            let boundary = buffer.indexOf("\n\n");
-            while (boundary >= 0 && !ended) {
-              const event = parseFrame(buffer.slice(0, boundary));
-              buffer = buffer.slice(boundary + 2);
-              if (event?.event_type === "chat.delta") {
-                report += event.content ?? "";
-                emit({ text: event.content ?? "", type: "text" });
+        let done = false;
+        while (!done) {
+          const chunk = await reader.read();
+          if (chunk.done) {
+            break;
+          }
+          buffer += decoder.decode(chunk.value, { stream: true }).replaceAll("\r", "");
+          let boundary = buffer.indexOf("\n\n");
+          while (boundary >= 0 && !done) {
+            const frame = buffer.slice(0, boundary);
+            buffer = buffer.slice(boundary + 2);
+            const eventData = frame
+              .split("\n")
+              .filter((line) => line.startsWith("data:"))
+              .map((line) => line.slice(5).trimStart())
+              .join("\n");
+            if (eventData && eventData !== "[DONE]") {
+              let parsed: unknown;
+              try {
+                parsed = JSON.parse(eventData);
+              } catch {
+                fail("智果返回了无法解析的 SSE 消息。未创建商品卡片。");
+                return;
               }
-              if (event?.event_type === "chat.final") {
+              const parsedEvent = agentFrameSchema.safeParse(parsed);
+              if (!parsedEvent.success) {
+                fail("智果返回格式不符合 SSE 协议。未创建商品卡片。");
+                return;
+              }
+              const event = parsedEvent.data;
+              if (event.event_type === "chat.delta") {
+                const delta = event.content ?? "";
+                report += delta;
+                emit({ text: delta, type: "text" });
+              } else if (event.event_type === "chat.final") {
+                const finalReport = `${report}${event.content}`;
+                if (!report && finalReport) {
+                  emit({ text: finalReport, type: "text" });
+                }
                 try {
-                  const products = await resolveProducts(
-                    report,
+                  const catalogResult = extractCatalogResult(
+                    finalReport,
                     criteria.min_price,
                     criteria.max_price,
                   );
-                  emit({ products, type: "products" });
+                  emit({ products: catalogResult.data.products, type: "products" });
                   emit({ type: "done" });
+                  done = true;
+                  finish();
                 } catch {
-                  emit({
-                    text: "报告已收到，但结构化结果或本地样本核对失败；未创建商品卡片。",
-                    type: "error",
-                  });
+                  fail("报告已收到，但模拟目录结构或选品条件校验失败；未创建商品卡片。");
+                  return;
                 }
-                ended = true;
-              }
-              if (
-                event &&
+              } else if (
                 ["chat.error", "chat.ask_user_question", "chat.interrupt_result"].includes(
                   event.event_type,
                 )
               ) {
-                emit({ text: "云端未完成筛选，请到 Playground 检查调用。", type: "error" });
-                ended = true;
+                fail("智果未完成选品，请检查主控运行记录和模型配置。");
+                return;
               }
-              boundary = buffer.indexOf("\n\n");
             }
-          }
-          if (!ended) {
-            emit({ text: "连接提前结束，报告不完整。", type: "error" });
-          }
-        } catch {
-          emit({ text: "调用中断或超时，请重试。", type: "error" });
-        } finally {
-          await reader.cancel().catch(() => null);
-          if (!cancelled) {
-            controller.close();
+            boundary = buffer.indexOf("\n\n");
           }
         }
-      },
-    });
-    return new Response(stream, {
-      headers: {
-        "Cache-Control": "no-store",
-        "Content-Type": "application/x-ndjson; charset=utf-8",
-      },
-    });
-  } catch {
-    return new Response("无法连接智果或请求超时，请检查服务端配置。", { status: 502 });
-  }
+        await reader.cancel().catch(() => null);
+        if (!finished) {
+          if (abort.signal.aborted) {
+            fail("调用超时或已取消。请先核对主控运行状态再重试。");
+          } else if (!done) {
+            fail("连接提前结束，未收到 chat.final。任务状态待核对。");
+          }
+        }
+      } catch {
+        if (!finished) {
+          fail(
+            abort.signal.aborted
+              ? "调用超时或已取消。请先核对主控运行状态再重试。"
+              : "无法连接智果主控 Agent，请检查服务端地址和运行时配置。",
+          );
+        }
+      }
+    },
+  });
+  return new Response(stream, {
+    headers: {
+      "Cache-Control": "no-store",
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+    },
+  });
 };

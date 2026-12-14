@@ -1,0 +1,92 @@
+[
+  {
+    "source_id": "K-003",
+    "title": "30 条陶瓷花瓶样本快照",
+    "type": "project_data",
+    "path_or_url": "skills/commerce-product-research/assets/products.json",
+    "date": "2026-12-03",
+    "license": "项目内部",
+    "scope": ["product_evidence"]
+  },
+  {
+    "source_id": "K-004",
+    "title": "商品筛选工具接口 v1.0",
+    "type": "project_rule",
+    "path_or_url": "skills/commerce-product-research/references/tool-contract.md",
+    "date": "2026-12-03",
+    "license": "项目内部",
+    "scope": ["selection_rules"]
+  },
+  {
+    "source_id": "K-005",
+    "title": "竞品对比接口",
+    "type": "project_rule",
+    "path_or_url": "skills/commerce-product-research/references/comparison-contract.md",
+    "date": "2026-12-06",
+    "license": "项目内部",
+    "scope": ["competitor_rules"]
+  },
+  {
+    "source_id": "K-006",
+    "title": "样本来源和处理边界",
+    "type": "project_rule",
+    "path_or_url": "skills/commerce-product-research/references/data-source.md",
+    "date": "2026-12-06",
+    "license": "项目内部",
+    "scope": ["data_boundary", "selection_rules"]
+  },
+  {
+    "source_id": "K-007",
+    "title": "需求规格书 v1.1",
+    "type": "project_requirement",
+    "path_or_url": "团队内部材料：CommerceCanvas-需求规格书-v1.1.md（未随包分发）",
+    "date": "2026-11-27",
+    "license": "团队内部",
+    "scope": ["knowledge_policy"]
+  },
+  {
+    "source_id": "K-008",
+    "title": "导入Skill报错AgentArts.03002202",
+    "type": "official_doc",
+    "path_or_url": "https://support.huaweicloud.com/managedagents-agentarts/agentarts_13_0033.html",
+    "date": "2026-11-23",
+    "license": "华为云官方文档，引用注明链接与日期",
+    "scope": ["platform_troubleshooting"]
+  },
+  {
+    "source_id": "K-012",
+    "title": "知识库使用限制",
+    "type": "official_doc",
+    "path_or_url": "https://support.huaweicloud.com/highcode-agentarts/agentarts_10_101.html",
+    "date": "2026-12-06",
+    "license": "华为云官方文档，引用注明链接与日期",
+    "scope": ["knowledge_policy", "platform_troubleshooting"]
+  },
+  {
+    "source_id": "K-013",
+    "title": "知识检索节点",
+    "type": "official_doc",
+    "path_or_url": "https://support.huaweicloud.com/usermanual-agentarts0/agentarts_05_0086.md",
+    "date": "2026-12-06",
+    "license": "华为云官方文档，引用注明链接与日期",
+    "scope": ["knowledge_policy"]
+  },
+  {
+    "source_id": "K-014",
+    "title": "在工作流中使用知识库",
+    "type": "official_doc",
+    "path_or_url": "https://support.huaweicloud.com/highcode-agentarts/agentarts_10_077.md",
+    "date": "2026-12-06",
+    "license": "华为云官方文档，引用注明链接与日期",
+    "scope": ["knowledge_policy"]
+  },
+  {
+    "source_id": "K-016",
+    "title": "知识检索与引用契约 v0.1",
+    "type": "project_rule",
+    "path_or_url": "docs/knowledge/retrieval-contract.md",
+    "date": "2026-12-06",
+    "license": "项目内部",
+    "scope": ["knowledge_policy"]
+  }
+]

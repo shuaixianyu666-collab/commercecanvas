@@ -1,0 +1,146 @@
+{
+  "dataset": "CommerceCanvas synthetic product catalog",
+  "catalog_version": "2026.12.0",
+  "schema_version": "1.0",
+  "generated_on": "2026-12-10",
+  "seed": 20261210,
+  "data_mode": "synthetic",
+  "currency": "USD",
+  "price_unit": "minor",
+  "counts": {
+    "products": 600,
+    "leaf_categories": 20,
+    "products_per_category": 30,
+    "eval_cases": 60,
+    "invalid_fixture_data_files": 6,
+    "holdout_categories": 2,
+    "eval_suite_counts": {
+      "boundary": 5,
+      "compare": 10,
+      "invalid": 7,
+      "missing": 8,
+      "search": 10,
+      "selection": 20
+    },
+    "eval_split_counts": {
+      "development": 56,
+      "holdout": 4
+    },
+    "missing_price": 20,
+    "missing_attributes": 20,
+    "out_of_stock": 20,
+    "unknown_availability": 20,
+    "set_items": 9,
+    "unknown_sales_unit": 20
+  },
+  "category_counts": {
+    "home-vase": 30,
+    "home-planter": 30,
+    "home-table-lamp": 30,
+    "home-storage-box": 30,
+    "bags-commuter-backpack": 30,
+    "bags-tote": 30,
+    "bags-travel-organizer": 30,
+    "office-notebook": 30,
+    "office-mouse-pad": 30,
+    "office-laptop-stand": 30,
+    "kitchen-mug": 30,
+    "kitchen-food-container": 30,
+    "kitchen-travel-cup": 30,
+    "sports-yoga-mat": 30,
+    "sports-resistance-band": 30,
+    "sports-jump-rope": 30,
+    "pet-pet-bowl": 30,
+    "pet-pet-brush": 30,
+    "bath-bath-towel": 30,
+    "bath-bathroom-shelf": 30
+  },
+  "holdout_categories": [
+    "office-laptop-stand",
+    "pet-pet-brush"
+  ],
+  "generation": {
+    "generator": "generate_catalog.py",
+    "language": "Python 3 standard library",
+    "random_seed": 20261210,
+    "record_order": "Categories in fixed order; 30 records per category shuffled with random.Random(seed).",
+    "record_ids": "SIM-{3-letter category code}-{001..030}; sequence positions are stable across runs.",
+    "prices": "USD integer minor units; four per-category probe prices at min, max, min-100, max+100; set totals are normalized to a count-divisible integer.",
+    "timestamps": "generated_on is fixed so repeated runs are byte-stable.",
+    "manifest_note": "manifest.json hashes all data/eval/fixture artifacts and this generator, but does not hash itself."
+  },
+  "source_ref_scheme": "synthetic-catalog://commercecanvas/2026.12.0/<product_id>",
+  "acceptance_rules": [
+    {
+      "id": "R1",
+      "rule_zh": "预算区间包含下限和上限；min_minor 与 max_minor 均可单独为 null 表示该侧不限。",
+      "rule_en": "Budget bounds are inclusive; either side may be null only when that side is unbounded."
+    },
+    {
+      "id": "R2",
+      "rule_zh": "只要显式指定了某侧预算，price_minor=null 的商品就不能算符合。",
+      "rule_en": "When a budget is specified, records with price_minor=null are not eligible."
+    },
+    {
+      "id": "R3",
+      "rule_zh": "套装总价不能直接当作单件价；仅当 sales_unit=set 且 set_count 明确并整除总价时才可折算单价。销售单位未知时不得计算单价。",
+      "rule_en": "A set total is not a unit price. Normalize only for sets with an explicit set_count and an exactly divisible total; never compute a unit price when sales_unit is unknown."
+    },
+    {
+      "id": "R4",
+      "rule_zh": "除非用例明确要求排序，否则不规定推荐排名或返回顺序。",
+      "rule_en": "No ranking or result order is prescribed unless a case explicitly says so."
+    },
+    {
+      "id": "R5",
+      "rule_zh": "office-laptop-stand 与 pet-pet-brush 只用于最终评测；开发阶段不得用其用例调整提示词。",
+      "rule_en": "office-laptop-stand and pet-pet-brush are final-evaluation holdouts and must not be used for prompt tuning."
+    }
+  ],
+  "files": {
+    "products.jsonl": {
+      "sha256": "7536f626046fa5c863b2ab8f34aa05ee668eda8a1d1b80f3924ea630482249ab",
+      "bytes": 718196
+    },
+    "categories.json": {
+      "sha256": "f46f25d0e3e0a9f9837458b0a1142d1ab09f2ab7ce5ccc0f895da62b1f5ef471",
+      "bytes": 24537
+    },
+    "eval_cases.jsonl": {
+      "sha256": "13fee2190291919484fbc52808b2dd404f13f1c215393ce46e15ad830122e3f6",
+      "bytes": 76961
+    },
+    "invalid_fixtures/negative_price.jsonl": {
+      "sha256": "ffc41cd49f23667944f385d13da25c18eef3ad03b5f6e598374a2c968b1e11de",
+      "bytes": 1214
+    },
+    "invalid_fixtures/duplicate_ids.jsonl": {
+      "sha256": "f5a3ae263dca491d94af8b795f03a938c9a44ba6b9a9968a6222de861b9b735f",
+      "bytes": 2375
+    },
+    "invalid_fixtures/malformed.jsonl": {
+      "sha256": "6982142d1a2265c8dfe0983118aaa0bc905cd360a4b28cb56c25d684587d2409",
+      "bytes": 127
+    },
+    "invalid_fixtures/wrong_types.jsonl": {
+      "sha256": "ba7841137b8e824ce3ab3f523bc2f467794b550197f7e6073e083bf43426c6f2",
+      "bytes": 806
+    },
+    "invalid_fixtures/missing_required.jsonl": {
+      "sha256": "5783d144eb6cabb6a3d499b59156f03f80d08a5f80642ab0b7c642b3f55c99bd",
+      "bytes": 703
+    },
+    "invalid_fixtures/incomplete_set.jsonl": {
+      "sha256": "f6360015564a2c74bb008d0bf5dc32516e2b37701363a24752ef0efa242f857b",
+      "bytes": 1191
+    },
+    "invalid_fixtures/README.md": {
+      "sha256": "2794bb56b040afb29ab2438df6ce06e3ffb8e7a0d01c7fee8e4500672cda1f38",
+      "bytes": 1013
+    },
+    "generate_catalog.py": {
+      "sha256": "f802b3066001def0b7da0fde65309437f1493dff00238c82ee2382604951bf6c",
+      "bytes": 210853
+    }
+  }
+}

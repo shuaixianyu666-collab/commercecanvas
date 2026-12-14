@@ -9,7 +9,7 @@ test(
   "looks up selected product facts from pinned catalog and rejects unknown or out-of-budget IDs",
   {
     skip:
-      !existsSync("skills/commerce-product-research/assets/products.json") &&
+      !existsSync("skills/commerce-product-research-v111/assets/products.json") &&
       "team catalog not installed",
   },
   async () => {

@@ -1,0 +1,13 @@
+{
+  "dataset": "Amazon Reviews 2023",
+  "dataset_url": "https://amazon-reviews-2023.github.io/",
+  "snapshot_id": "home-kitchen-ceramic-vases-30-20261203-v1",
+  "catalog_sha256": "b8b8ffdebedc99697be6206bc62f416ae0a7caf3917224f295f1afdfc5610afe",
+  "record_count": 30,
+  "data_mode": "historical_dataset",
+  "sampling": "first_30_keyword_matches_in_downloaded_prefix_not_representative",
+  "source_integrity": "complete_JSONL_records_from_partial_gzip; full_archive_CRC_not_verified",
+  "cleaned_input_sha256": "be8656fd983950f9fe19573aa56397adfcbf7e0e66f9b02c481fa1b50836c2a9",
+  "original_extracted_at": "2026-12-03T07:01:01.548050+00:00",
+  "cleaned_at": "2026-12-03T07:06:05.164412+00:00"
+}

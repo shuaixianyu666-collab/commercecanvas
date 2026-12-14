@@ -1,20 +1,21 @@
 "use client";
 import { useRef, useState } from "react";
 import { z } from "zod";
-import { productSchema, productText, saleDescription } from "./product-result";
-import type { ResearchProduct } from "./product-result";
+import { catalogProductPrice, catalogProductSchema, catalogProductText } from "./product-result";
+import type { CatalogProduct } from "./product-result";
 import { textBlockSchema } from "@/lib/schema";
+import { generateId } from "@/lib/id-generator";
 import { useEditorStore } from "@/components/canvas/use-editor";
 
 const messageSchema = z.object({
-  products: z.array(productSchema).optional(),
+  products: z.array(catalogProductSchema).optional(),
   text: z.string().optional(),
   type: z.string(),
 });
 interface SelectionActions {
   minimum: string;
   maximum: string;
-  setProducts: (value: ResearchProduct[]) => void;
+  setProducts: (value: CatalogProduct[]) => void;
   setBusy: (value: boolean) => void;
   setComplete: (value: boolean) => void;
   setReport: React.Dispatch<React.SetStateAction<string>>;
@@ -104,9 +105,9 @@ const runSelection = async ({
 export const CloudSelection = ({
   onProductAdded,
 }: {
-  onProductAdded: (product: ResearchProduct) => void;
+  onProductAdded: (product: CatalogProduct) => void;
 }) => {
-  const [products, setProducts] = useState<ResearchProduct[]>([]);
+  const [products, setProducts] = useState<CatalogProduct[]>([]);
   const [minimum, setMinimum] = useState("15");
   const [maximum, setMaximum] = useState("40");
   const [report, setReport] = useState("");
@@ -153,43 +154,46 @@ export const CloudSelection = ({
     editor.setSelectedIds([id]);
     setStatus("报告已加入画布，可用页面顶部按钮保存草稿。");
   };
-  const addProduct = (product: ResearchProduct) => {
-    const cardText = productText(product);
+  const addProduct = (product: CatalogProduct) => {
+    const cardText = catalogProductText(product);
     const editor = useEditorStore.getState();
-    const id = `research-product-${product.product_id}`;
-    if (!editor.blocksById[id]) {
-      editor.addBlock(
-        textBlockSchema.parse({
-          background: "#e9dfcf",
-          color: "#233c35",
-          font: { family: "Arial", weight: "400" },
-          fontSize: 18,
-          height: Math.max(600, Math.ceil(cardText.length / 20) * 30),
-          id,
-          label: product.name,
-          letterSpacing: 0,
-          lineHeight: 30,
-          opacity: 100,
-          radius: { tl: 16 },
-          text: cardText,
-          textAlign: "left",
-          type: "text",
-          visible: true,
-          width: 420,
-          x: 60 + (editor.blockOrder.length % 2) * 460,
-          y: 60 + Math.floor(editor.blockOrder.length / 2) * 800,
-        }),
-      );
-    }
+    const id = generateId();
+    editor.addBlock(
+      textBlockSchema.parse({
+        background: "#e9dfcf",
+        color: "#233c35",
+        commerce: {
+          data_mode: "synthetic",
+          kind: "product",
+          product_id: product.product_id,
+        },
+        font: { family: "Arial", weight: "400" },
+        fontSize: 18,
+        height: Math.max(600, Math.ceil(cardText.length / 20) * 30),
+        id,
+        label: product.name_zh,
+        letterSpacing: 0,
+        lineHeight: 30,
+        opacity: 100,
+        radius: { tl: 16 },
+        text: cardText,
+        textAlign: "left",
+        type: "text",
+        visible: true,
+        width: 420,
+        x: 60 + (editor.blockOrder.length % 2) * 460,
+        y: 60 + Math.floor(editor.blockOrder.length / 2) * 800,
+      }),
+    );
     onProductAdded(product);
     editor.setSelectedIds([id]);
     setStatus("商品卡片已加入画布，可用页面顶部按钮保存草稿。");
   };
   return (
     <section aria-label="AgentArts 云端选品">
-      <h2>智果云端选品</h2>
+      <h2>智果模拟目录选品</h2>
       <p className="cc-demo-note">
-        Amazon Reviews 2023 历史样本，非实时行情。图片尚未授权，不用于生图。
+        模拟商品 · 演示价格与库存。目录版本 2026.12.0，不代表真实商品或实时市场数据。
       </p>
       <form
         onSubmit={(event) => {
@@ -231,19 +235,26 @@ export const CloudSelection = ({
         )}
       </form>
       <output className="cc-demo-note">{status}</output>
-      {complete && products.length === 0 && <p>当前样本没有匹配商品。</p>}
+      {complete && products.length === 0 && <p>模拟目录中没有符合条件的商品。</p>}
       {complete &&
         products.map((product) => (
           <article key={product.product_id} className="cc-product-card">
-            <h3>{product.name}</h3>
+            <h3>{product.name_zh}</h3>
             <p>{product.product_id}</p>
-            <strong>USD {product.price.toFixed(2)} · 历史标价</strong>
-            <p>{saleDescription(product)}</p>
-            <p>{product.minimalist_evidence.length ? "有明确简约证据" : "简约风格未确认"}</p>
+            <strong>{catalogProductPrice(product)}</strong>
+            <p>
+              {product.sales_unit === "single"
+                ? "销售单位：单件（演示数据）"
+                : `销售单位：${product.sales_unit}（演示数据）`}
+            </p>
+            <p>
+              库存：
+              {product.availability === "in_stock" ? "有货（演示数据）" : product.availability}
+            </p>
             <details>
-              <summary>来源、证据与警告</summary>
+              <summary>演示目录属性与来源</summary>
               <p style={{ overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
-                {productText(product)}
+                {catalogProductText(product)}
               </p>
             </details>
             <button type="button" className="cc-primary" onClick={() => addProduct(product)}>
@@ -263,7 +274,7 @@ export const CloudSelection = ({
               whiteSpace: "pre-wrap",
             }}
           >
-            {report.split("<commerce-result>")[0]}
+            {report.split("<catalog-result>")[0]}
           </pre>
         </details>
       )}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "skill_version": "0.1.0",
+  "generated_at": "2026-12-06",
+  "knowledge_file": "knowledge.jsonl",
+  "knowledge_sha256": "9c7b1a90675bbb0c661fad7cd271da21424ecee52d763dba1b2ce2781f2bf408",
+  "chunk_count": 29,
+  "source_file": "sources.json",
+  "sources_sha256": "3b4b62a54fbc53f3c3e6725d8746f8f62ec8ddfd11408b825be874661d89e95a",
+  "source_count": 10
+}

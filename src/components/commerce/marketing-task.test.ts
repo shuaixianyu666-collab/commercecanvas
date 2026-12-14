@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createMarketingTask } from "./marketing-task";
-import { blankTemplate, draftSchema } from "./model";
+import { blankTemplate, createLocalMarketingTask, draftSchema, taskSchema } from "./model";
 import { productSchema } from "./product-result";
 
 const sample = productSchema.parse({
@@ -55,4 +55,40 @@ test("old drafts remain readable and new drafts retain source facts", () => {
   const serialized = JSON.stringify(saved);
   const restored = draftSchema.parse(JSON.parse(serialized));
   assert.equal(restored.researchProducts["research-product-B0982NMFNY"].source.line, 2797);
+});
+
+test("local task history keeps its own draft snapshot and supports older task records", () => {
+  const task = createLocalMarketingTask({
+    brief: "明亮桌面场景",
+    canvas_object_id: "canvas-object-01",
+    data_mode: "synthetic",
+    draft: {
+      data_mode: "synthetic",
+      product_name: "演示陶瓷花瓶",
+      status: "draft_awaiting_image_setup",
+    },
+    market: "美国",
+    product_id: "SIM-HVA-001",
+    product_name: "演示陶瓷花瓶",
+    project_id: "project-01",
+  });
+  const restored = taskSchema.parse(structuredClone(task));
+  assert.equal(restored.status, "draft_awaiting_image_setup");
+  assert.equal(restored.input.product_id, "SIM-HVA-001");
+  assert.equal(restored.input.canvas_object_id, "canvas-object-01");
+  assert.equal(restored.task_draft?.product_name, "演示陶瓷花瓶");
+
+  const olderTask = taskSchema.parse({
+    ...task,
+    input: {
+      brief: task.input.brief,
+      market: task.input.market,
+      product_id: task.input.product_id,
+      product_name: task.input.product_name,
+    },
+    task_draft: undefined,
+  });
+  assert.equal(olderTask.input.canvas_object_id, "");
+  assert.equal(olderTask.input.data_mode, "demo");
+  assert.equal(olderTask.task_draft, null);
 });

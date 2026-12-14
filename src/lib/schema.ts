@@ -57,6 +57,20 @@ const flipSchema = z
   })
   .optional();
 
+const commerceReferenceSchema = z.discriminatedUnion("kind", [
+  z.object({
+    data_mode: z.enum(["demo", "historical_dataset", "synthetic"]),
+    kind: z.literal("product"),
+    product_id: z.string().min(1),
+  }),
+  z.object({
+    asset_id: z.string().min(1),
+    kind: z.literal("image"),
+    product_id: z.string().min(1),
+    task_id: z.string().min(1),
+  }),
+]);
+
 // ============================================================
 // Block Schemas
 // ============================================================
@@ -64,6 +78,7 @@ const flipSchema = z
 export const blockBaseSchema = z.object({
   background: z.string().optional(),
   border: borderSchema,
+  commerce: commerceReferenceSchema.optional(),
   flip: flipSchema,
   height: z.number(),
   id: z.string(),
@@ -100,6 +115,15 @@ export const frameBlockSchema = blockBaseSchema.extend({
 });
 
 export const imageBlockSchema = blockBaseSchema.extend({
+  commerce: z
+    .object({
+      asset_id: z.string().min(1),
+      data_mode: z.enum(["demo", "historical_dataset", "synthetic"]),
+      kind: z.literal("image"),
+      product_id: z.string().min(1),
+      task_id: z.string().min(1),
+    })
+    .optional(),
   fit: z.enum(["contain", "cover", "fill", "fitWidth", "fitHeight"]).default("contain").optional(),
   position: z.enum(["center", "top", "bottom", "left", "right"]).default("center").optional(),
   prompt: z.string().optional(),

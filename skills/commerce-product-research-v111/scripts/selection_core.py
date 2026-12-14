@@ -14,6 +14,17 @@ REVIEW_FLAGS = {
 }
 
 
+def product_warnings(item):
+    warnings = list(item.get('quality_flags', []))
+    if not item.get('minimalist_evidence'):
+        warnings.append('minimalist_style_not_confirmed')
+    if item.get('sale_unit') == 'set':
+        warnings.append('price_is_for_listing_set_not_each_vase')
+    elif item.get('sale_unit') == 'not_verified':
+        warnings.append('sale_unit_not_verified')
+    return warnings
+
+
 def select_products(products, min_price=15, max_price=40, limit=3, prefer_minimalist=True, allow_sets=True):
     if not all(math.isfinite(v) for v in [min_price, max_price]):
         raise ValueError('Price bounds must be finite')
@@ -52,13 +63,7 @@ def select_products(products, min_price=15, max_price=40, limit=3, prefer_minima
         prefer_minimalist and not bool(item.get('minimalist_evidence')), item['price'], item['product_id']))
     recommendations = []
     for rank, item in enumerate(eligible[:limit], 1):
-        warnings = list(item.get('quality_flags', []))
-        if not item.get('minimalist_evidence'):
-            warnings.append('minimalist_style_not_confirmed')
-        if item.get('sale_unit') == 'set':
-            warnings.append('price_is_for_listing_set_not_each_vase')
-        elif item.get('sale_unit') == 'not_verified':
-            warnings.append('sale_unit_not_verified')
+        warnings = product_warnings(item)
         recommendations.append({
             'rank': rank,
             **{key: item.get(key) for key in [

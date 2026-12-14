@@ -1,0 +1,1442 @@
+{
+  "schema_version": "1.0",
+  "products": [
+    {
+      "product_id": "B07WWH4TXH",
+      "name": "Dahlia Blue and White Vase, Handmade Chinese Porcelain Flower Vase, Dragon Motif, Melon Shape 8.5 Inches",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 45.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of pieces": "1"
+      },
+      "material_terms_in_source": [
+        "porcelain"
+      ],
+      "material_evidence": [
+        {
+          "field": "title",
+          "text": "Dahlia Blue and White Vase, Handmade Chinese Porcelain Flower Vase, Dragon Motif, Melon Shape 8.5 Inches"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "material_field_missing_title_evidence_only"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 180,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B094X9LXFK",
+      "name": "blomus Vase Porcelain 15cm x 10.5cm / 6in x 4in - COLORA Peat Black",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 37.17,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of pieces": "1"
+      },
+      "material_terms_in_source": [
+        "porcelain"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Porcelain"
+        },
+        {
+          "field": "title",
+          "text": "blomus Vase Porcelain 15cm x 10.5cm / 6in x 4in - COLORA Peat Black"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "details.Installation Type",
+          "text": "Countertop"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 464,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B08KQH7BX7",
+      "name": "KatoonX Ceramic Head Face Flower Vase for Statue Home Decoration (Matte White)",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 35.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of Pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "KatoonX Ceramic Head Face Flower Vase for Statue Home Decoration (Matte White)"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 1371,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B0BLZLPZCB",
+      "name": "Deco 79 Ceramic Vase with Tile Patterns, 5\" x 5\" x 19\", Blue",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 31.32,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "Deco 79 Ceramic Vase with Tile Patterns, 5\" x 5\" x 19\", Blue"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "details.Installation Type",
+          "text": "Built,Tabletop"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 2348,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B0982NMFNY",
+      "name": "MyGift Modern White Ceramic Flower Vase, Ribbed Design Tabletop Small Vase Decor",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 17.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "title",
+          "text": "MyGift Modern White Ceramic Flower Vase, Ribbed Design Tabletop Small Vase Decor"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "title",
+          "text": "MyGift Modern White Ceramic Flower Vase, Ribbed Design Tabletop Small Vase Decor"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "material_field_missing_title_evidence_only"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 2797,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B01N1MCSUV",
+      "name": "Jusalpha 9 Inches Tall Elegant Home Decor Ceramic Vase 01 (Red, 1)",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 13.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of Pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "Jusalpha 9 Inches Tall Elegant Home Decor Ceramic Vase 01 (Red, 1)"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 2930,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B0BKZ6V7ZM",
+      "name": "TERESA'S COLLECTIONS Black Ceramic Vase for Home Decor, Boho Vases for Centerpieces, Modern Terracotta Jug Vases for Pampas Grass, Decorative Vases for Living Room, Mantel, Table, Shelf, 7\"- Set of 2",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 34.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "set",
+      "set_count_from_title": 2,
+      "piece_count_original": {},
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "TERESA'S COLLECTIONS Black Ceramic Vase for Home Decor, Boho Vases for Centerpieces, Modern Terracotta Jug Vases for Pampas Grass, Decorative Vases for Living Room, Mantel, Table, Shelf, 7\"- Set of 2"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "title",
+          "text": "TERESA'S COLLECTIONS Black Ceramic Vase for Home Decor, Boho Vases for Centerpieces, Modern Terracotta Jug Vases for Pampas Grass, Decorative Vases for Living Room, Mantel, Table, Shelf, 7\"- Set of 2"
+        },
+        {
+          "field": "details.Installation Type",
+          "text": "Table Top"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 3186,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B09FPPKWRV",
+      "name": "YIGEYIGE Modern Handmade Ceramic Vase 7\",Flower Vases for Decor, Flower Vase Perfect for Decorating Any Space in Your Cozy Home or Office.or as a to Someone Special.",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": null,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of Pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic",
+        "porcelain"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Porcelain"
+        },
+        {
+          "field": "title",
+          "text": "YIGEYIGE Modern Handmade Ceramic Vase 7\",Flower Vases for Decor, Flower Vase Perfect for Decorating Any Space in Your Cozy Home or Office.or as a to Someone Special."
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "missing_or_invalid_price"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 4904,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B091NJTB57",
+      "name": "Bella-Bode Tall Ceramic Vase Set Home Décor Rustic Farmhouse Modern Table Flower Decorative Small Vases Décor Set of 3 (Set of 3 (Pack of 1))",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 18.88,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "set",
+      "set_count_from_title": 3,
+      "piece_count_original": {
+        "Number of Pieces": "3"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "Bella-Bode Tall Ceramic Vase Set Home Décor Rustic Farmhouse Modern Table Flower Decorative Small Vases Décor Set of 3 (Set of 3 (Pack of 1))"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "title",
+          "text": "Bella-Bode Tall Ceramic Vase Set Home Décor Rustic Farmhouse Modern Table Flower Decorative Small Vases Décor Set of 3 (Set of 3 (Pack of 1))"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 5049,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B091YVSN27",
+      "name": "LIVILAN Faux Orchid White Artificial Flowers White Orchid Faux Indoor Fake Silk Orchid Phalaenopsis Orchids Plants for Home Decor Large with Ceramic Vase Office Table Centerpieces Hotel Decoration",
+      "cleaning_status": "excluded_from_vase_selection",
+      "classification_reasons": [
+        "Source category is artificial flowers/plants, not a standalone vase."
+      ],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Artificial Plants & Flowers",
+        "Artificial Flowers"
+      ],
+      "price": 53.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {},
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "title",
+          "text": "LIVILAN Faux Orchid White Artificial Flowers White Orchid Faux Indoor Fake Silk Orchid Phalaenopsis Orchids Plants for Home Decor Large with Ceramic Vase Office Table Centerpieces Hotel Decoration"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "title",
+          "text": "LIVILAN Faux Orchid White Artificial Flowers White Orchid Faux Indoor Fake Silk Orchid Phalaenopsis Orchids Plants for Home Decor Large with Ceramic Vase Office Table Centerpieces Hotel Decoration"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 5869,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B09Z2CNHCS",
+      "name": "MOVNO White Ceramic Hollow Vases Set of 2, Geometric Handmade Flower Vase for Decor, Modern Decorative Vase Centerpiece for Wedding Living Room Office Bedroom Dinner Table Party-Housewarming Gift",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 32.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "set",
+      "set_count_from_title": 2,
+      "piece_count_original": {
+        "Number of Pieces": "2"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "MOVNO White Ceramic Hollow Vases Set of 2, Geometric Handmade Flower Vase for Decor, Modern Decorative Vase Centerpiece for Wedding Living Room Office Bedroom Dinner Table Party-Housewarming Gift"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "title",
+          "text": "MOVNO White Ceramic Hollow Vases Set of 2, Geometric Handmade Flower Vase for Decor, Modern Decorative Vase Centerpiece for Wedding Living Room Office Bedroom Dinner Table Party-Housewarming Gift"
+        },
+        {
+          "field": "details.Room Type",
+          "text": "Suitable for wedding, living room, office, bedroom, dining table, party, etc."
+        }
+      ],
+      "minimalist_evidence": [
+        {
+          "field": "details.Style",
+          "text": "Minimalist"
+        }
+      ],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 6395,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B08QXFJCPP",
+      "name": "Barnyard Designs 1.5 Quart White Ceramic Pitcher, Vintage Rustic Farmhouse Vase Pitcher, Ceramic Milk Pitcher White Jug Vase or Flower Vase, Decorative Water Pitcher Ceramic Vase, Ivory/Tan, 7x7.25”",
+      "cleaning_status": "needs_category_review",
+      "classification_reasons": [
+        "Source category does not unambiguously identify a vase."
+      ],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Kitchen & Dining",
+        "Dining & Entertaining",
+        "Dinnerware & Serveware",
+        "Serveware",
+        "Beverage Serveware",
+        "Jugs"
+      ],
+      "price": 29.95,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {},
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "Barnyard Designs 1.5 Quart White Ceramic Pitcher, Vintage Rustic Farmhouse Vase Pitcher, Ceramic Milk Pitcher White Jug Vase or Flower Vase, Decorative Water Pitcher Ceramic Vase, Ivory/Tan, 7x7.25”"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 6715,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B08KMNHCB3",
+      "name": "Main + Mesa Stoneware Vase with Gold Pattern",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 28.45,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of Pieces": "1"
+      },
+      "material_terms_in_source": [
+        "stoneware"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Stoneware"
+        },
+        {
+          "field": "title",
+          "text": "Main + Mesa Stoneware Vase with Gold Pattern"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "details.Installation Type",
+          "text": "Table Top"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 7158,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B09XRDZXCJ",
+      "name": "GALOURO Black Vase -Flower Vase, Small Vases for Décor, Ceramic Vase for Shelf Décor, Table Décor, Decorative Vase for Bookshelf, Fireplace Mantle, Office, Centerpieces, Petite Farmhouse Décor",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 14.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of Pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic",
+        "porcelain"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic, Porcelain"
+        },
+        {
+          "field": "title",
+          "text": "GALOURO Black Vase -Flower Vase, Small Vases for Décor, Ceramic Vase for Shelf Décor, Table Décor, Decorative Vase for Bookshelf, Fireplace Mantle, Office, Centerpieces, Petite Farmhouse Décor"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "title",
+          "text": "GALOURO Black Vase -Flower Vase, Small Vases for Décor, Ceramic Vase for Shelf Décor, Table Décor, Decorative Vase for Bookshelf, Fireplace Mantle, Office, Centerpieces, Petite Farmhouse Décor"
+        },
+        {
+          "field": "details.Installation Type",
+          "text": "Freestanding,Countertop"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 7444,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B07G5G1Q9W",
+      "name": "Now House by Jonathan Adler Chroma Cut Circle Vase, Green",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": null,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of pieces": "1"
+      },
+      "material_terms_in_source": [
+        "stoneware"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Stoneware"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "missing_or_invalid_price"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 7501,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B0B92NYZH7",
+      "name": "Bloomingville Stoneware Organic Shaped Vase, Cream Sand Finish Wall Decor, 8\" L x 8\" W x 8\" H",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 35.43,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of Pieces": "1"
+      },
+      "material_terms_in_source": [
+        "stoneware"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Stoneware"
+        },
+        {
+          "field": "title",
+          "text": "Bloomingville Stoneware Organic Shaped Vase, Cream Sand Finish Wall Decor, 8\" L x 8\" W x 8\" H"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "details.Installation Type",
+          "text": "Table Top"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "wall_decor_title_and_tabletop_details_need_review"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 8276,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B07DGJ9JWY",
+      "name": "Deco 79 40554 Elongated Glazed Ceramic Vase, 32\" x 6\", Black/Gray",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": null,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic",
+        "stoneware"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Stoneware, Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "Deco 79 40554 Elongated Glazed Ceramic Vase, 32\" x 6\", Black/Gray"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "missing_or_invalid_price"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 9886,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B0B9KQRHPG",
+      "name": "White Ceramic Vases Decorative Flower Vase with Gold Plated Ins Modern Vase for Home Office Decor,B",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 32.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of Pieces": "10"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "White Ceramic Vases Decorative Flower Vase with Gold Plated Ins Modern Vase for Home Office Decor,B"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "details.Recommended Uses For Product",
+          "text": "Indoor desk home"
+        },
+        {
+          "field": "details.Installation Type",
+          "text": "Countertop"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "multiple_pieces_without_explicit_set_title"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 11047,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B000F4BT06",
+      "name": "Mikasa Swirl Black Vase 10\"",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": null,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {},
+      "material_terms_in_source": [
+        "stoneware"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Stoneware"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "missing_or_invalid_price"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 11813,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B0B3P3L7W3",
+      "name": "W&W Artificial Orchid Plants and Flowers with Vase, Fake Faux Silk Orchid in Ceramic Pot, 24'', Purple",
+      "cleaning_status": "excluded_from_vase_selection",
+      "classification_reasons": [
+        "Source category is artificial flowers/plants, not a standalone vase."
+      ],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Artificial Plants & Flowers",
+        "Artificial Flowers"
+      ],
+      "price": 69.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {},
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "title",
+          "text": "W&W Artificial Orchid Plants and Flowers with Vase, Fake Faux Silk Orchid in Ceramic Pot, 24'', Purple"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 12148,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B01N9KJ50Q",
+      "name": "HakkaGirl Small Ancient Ceramic Flower Vases Decorative Chinese Oriental Vases for Home Decor 4.3 inches",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": null,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "HakkaGirl Small Ancient Ceramic Flower Vases Decorative Chinese Oriental Vases for Home Decor 4.3 inches"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "missing_or_invalid_price"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 12509,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B07DFQ65W5",
+      "name": "Live Life Stem Vase",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": null,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "details.Installation Type",
+          "text": "Table Top"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "missing_or_invalid_price"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 12633,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B0BR2M5M9N",
+      "name": "EASY365 Ceramic White Vase Set of 2(9.8” & 8.3” H), Large Flower Vases for Rustic Home Decor, Modern Farmhouse Decor, Boho Living Room Decor, Shelf & Coffee Table Decor, Wedding & Party Décor",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 39.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "set",
+      "set_count_from_title": 2,
+      "piece_count_original": {
+        "Number of Pieces": "2"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "EASY365 Ceramic White Vase Set of 2(9.8” & 8.3” H), Large Flower Vases for Rustic Home Decor, Modern Farmhouse Decor, Boho Living Room Decor, Shelf & Coffee Table Decor, Wedding & Party Décor"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "title",
+          "text": "EASY365 Ceramic White Vase Set of 2(9.8” & 8.3” H), Large Flower Vases for Rustic Home Decor, Modern Farmhouse Decor, Boho Living Room Decor, Shelf & Coffee Table Decor, Wedding & Party Décor"
+        },
+        {
+          "field": "details.Mounting Type",
+          "text": "Table"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 12737,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B0B513Z82M",
+      "name": "Potted Artificial Flowers Fake Flowers in Pots for Decoration Artificial Flower Arrangements in Vase Pot for Home Farmhouse Office Table Centerpieces Shelf Decor Peach Fake Flowers in Vase-Ceramic",
+      "cleaning_status": "excluded_from_vase_selection",
+      "classification_reasons": [
+        "Source category is artificial flowers/plants, not a standalone vase."
+      ],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Artificial Plants & Flowers",
+        "Artificial Flowers"
+      ],
+      "price": 18.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {},
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "title",
+          "text": "Potted Artificial Flowers Fake Flowers in Pots for Decoration Artificial Flower Arrangements in Vase Pot for Home Farmhouse Office Table Centerpieces Shelf Decor Peach Fake Flowers in Vase-Ceramic"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "title",
+          "text": "Potted Artificial Flowers Fake Flowers in Pots for Decoration Artificial Flower Arrangements in Vase Pot for Home Farmhouse Office Table Centerpieces Shelf Decor Peach Fake Flowers in Vase-Ceramic"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 12807,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B08BP2CX3L",
+      "name": "Moomass Artificial Flowers, Artificial Roses Bouquets and Printed Ceramic vases, Fake Silk Roses Decoration, Suitable for Wedding, Home Office Party Decoration. Peacock Blue (4 Bunches) …",
+      "cleaning_status": "excluded_from_vase_selection",
+      "classification_reasons": [
+        "Source category is artificial flowers/plants, not a standalone vase."
+      ],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Artificial Plants & Flowers",
+        "Artificial Flowers"
+      ],
+      "price": null,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {},
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Silk, Faux Silk, Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "Moomass Artificial Flowers, Artificial Roses Bouquets and Printed Ceramic vases, Fake Silk Roses Decoration, Suitable for Wedding, Home Office Party Decoration. Peacock Blue (4 Bunches) …"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "missing_or_invalid_price"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 15116,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B00S5O10C0",
+      "name": "Hosley Ceramic Honeycomb Vase 9.5 Inch High is Ideal as a Gift or Decor for a Home Spa Natural Organic Setting or Perfect for Floral Arrangements O9",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": null,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of pieces": "1",
+        "Number of Pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "Hosley Ceramic Honeycomb Vase 9.5 Inch High is Ideal as a Gift or Decor for a Home Spa Natural Organic Setting or Perfect for Floral Arrangements O9"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "details.Installation Type",
+          "text": "Table Top"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "missing_or_invalid_price"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 15323,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B016NC09VS",
+      "name": "Mayrich 7'' Glossy Red Porcelain Vase with Matte Grey Trim",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": null,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of Pieces": "1"
+      },
+      "material_terms_in_source": [
+        "porcelain"
+      ],
+      "material_evidence": [
+        {
+          "field": "title",
+          "text": "Mayrich 7'' Glossy Red Porcelain Vase with Matte Grey Trim"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "details.Installation Type",
+          "text": "Table Top"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "missing_or_invalid_price",
+        "material_field_missing_title_evidence_only"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 15959,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B00ECDJR0U",
+      "name": "Deco 79 Ceramic Lacquer Vase, 14 by 14-Inch, Red",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": null,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "Deco 79 Ceramic Lacquer Vase, 14 by 14-Inch, Red"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "missing_or_invalid_price"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 16135,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B09PML516Q",
+      "name": "WELTRXE Modern Ceramic Vase, White Circular Vase Nordic Style, Hollow Circle Floral Vase Table Centerpiece Home Decor, Flower Vase for Living Room, Kitchen, Office, Table, Bookshelf, Wedding Decor",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": 20.99,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of Pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "WELTRXE Modern Ceramic Vase, White Circular Vase Nordic Style, Hollow Circle Floral Vase Table Centerpiece Home Decor, Flower Vase for Living Room, Kitchen, Office, Table, Bookshelf, Wedding Decor"
+        }
+      ],
+      "tabletop_evidence": [
+        {
+          "field": "title",
+          "text": "WELTRXE Modern Ceramic Vase, White Circular Vase Nordic Style, Hollow Circle Floral Vase Table Centerpiece Home Decor, Flower Vase for Living Room, Kitchen, Office, Table, Bookshelf, Wedding Decor"
+        },
+        {
+          "field": "details.Installation Type",
+          "text": "Countertop"
+        }
+      ],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 16773,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    },
+    {
+      "product_id": "B07Q49G8Q4",
+      "name": "Moonkey Contemporary Ceramic Home Decor Hand Finished Colorful Vase (5.75W, 5.75D, 10.5H), Ideal Gift for Housewarming, Wedding, Special Occasion, Dried Floral Arrangement, Office, Spa,",
+      "cleaning_status": "retained_candidate",
+      "classification_reasons": [],
+      "category_evidence": [
+        "Home & Kitchen",
+        "Home Décor Products",
+        "Vases"
+      ],
+      "price": null,
+      "currency": "USD",
+      "price_type": "historical_listing_price",
+      "sale_unit": "not_verified",
+      "set_count_from_title": null,
+      "piece_count_original": {
+        "Number of Pieces": "1"
+      },
+      "material_terms_in_source": [
+        "ceramic"
+      ],
+      "material_evidence": [
+        {
+          "field": "details.Material",
+          "text": "Ceramic"
+        },
+        {
+          "field": "title",
+          "text": "Moonkey Contemporary Ceramic Home Decor Hand Finished Colorful Vase (5.75W, 5.75D, 10.5H), Ideal Gift for Housewarming, Wedding, Special Occasion, Dried Floral Arrangement, Office, Spa,"
+        }
+      ],
+      "tabletop_evidence": [],
+      "minimalist_evidence": [],
+      "evidence_scope": "title_and_selected_details_only; empty_evidence_means_unknown",
+      "quality_flags": [
+        "missing_or_invalid_price"
+      ],
+      "data_mode": "historical_dataset",
+      "image_usage": "not_verified",
+      "source": {
+        "dataset": "Amazon Reviews 2023",
+        "file": "meta_Home_and_Kitchen.jsonl.gz",
+        "line": 17353,
+        "dataset_url": "https://amazon-reviews-2023.github.io/"
+      }
+    }
+  ]
+}

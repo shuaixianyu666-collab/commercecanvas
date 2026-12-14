@@ -10,7 +10,7 @@ const catalogSchema = z.object({
 export const resolveProducts = async (report: string, minimum: number, maximum: number) => {
   const result = extractResult(report, minimum, maximum);
   const raw = await readFile(
-    path.join(process.cwd(), "skills/commerce-product-research/assets/products.json"),
+    path.join(process.cwd(), "skills/commerce-product-research-v111/assets/products.json"),
     "utf-8",
   );
   if (
