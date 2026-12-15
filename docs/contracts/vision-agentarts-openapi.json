@@ -1,0 +1,458 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CommerceCanvas Vision",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://vision.example.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/vision/generate": {
+      "post": {
+        "operationId": "generate_commerce_image",
+        "summary": "Generate a product image",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful request; check status for generation results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Asset"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing API key"
+          }
+        }
+      }
+    },
+    "/api/v1/vision/tasks": {
+      "post": {
+        "operationId": "submit_image_generation_task",
+        "summary": "Start background generation",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful request; check status for generation results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Asset"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing API key"
+          }
+        }
+      }
+    },
+    "/api/v1/vision/tasks/{task_id}": {
+      "get": {
+        "operationId": "get_image_generation_task",
+        "summary": "Retrieve a generation task",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request; check status for generation results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Asset"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing API key"
+          },
+          "404": {
+            "description": "TASK_NOT_FOUND"
+          }
+        }
+      }
+    },
+    "/api/v1/vision/templates": {
+      "get": {
+        "operationId": "list_scene_templates",
+        "summary": "List supported scene templates",
+        "responses": {
+          "200": {
+            "description": "Successful request; check status for generation results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "templates": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SceneTemplate"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing API key"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "ApiKey": []
+    },
+    {
+      "Bearer": []
+    },
+    {
+      "QueryKey": []
+    }
+  ],
+  "components": {
+    "schemas": {
+      "GenerationInput": {
+        "properties": {
+          "product_id": {
+            "default": "",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "product_name": {
+            "title": "Product Name",
+            "type": "string"
+          },
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
+          "selling_points": {
+            "type": "string",
+            "description": "Comma-separated product selling points"
+          },
+          "target_market": {
+            "default": "",
+            "title": "Target Market",
+            "type": "string"
+          },
+          "user_prompt": {
+            "default": "",
+            "title": "User Prompt",
+            "type": "string"
+          },
+          "scene_type": {
+            "default": "white_bg",
+            "enum": [
+              "white_bg",
+              "lifestyle",
+              "social_poster",
+              "detail_banner"
+            ],
+            "title": "Scene Type",
+            "type": "string"
+          },
+          "aspect_ratio": {
+            "default": "1:1",
+            "enum": [
+              "1:1",
+              "3:2",
+              "2:3",
+              "16:9",
+              "9:16"
+            ],
+            "title": "Aspect Ratio",
+            "type": "string"
+          },
+          "prompt_mode": {
+            "default": "structured",
+            "enum": [
+              "structured",
+              "raw_baseline"
+            ],
+            "title": "Prompt Mode",
+            "type": "string"
+          },
+          "provider": {
+            "default": "",
+            "title": "Provider",
+            "type": "string"
+          },
+          "model": {
+            "default": "",
+            "title": "Model",
+            "type": "string"
+          },
+          "reference_image_url": {
+            "default": "",
+            "title": "Reference Image Url",
+            "type": "string"
+          },
+          "fallback_to_txt2img": {
+            "default": true,
+            "title": "Fallback To Txt2Img",
+            "type": "boolean"
+          },
+          "wait_timeout_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Soft wait before polling"
+          },
+          "async_mode": {
+            "default": false,
+            "title": "Async Mode",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "product_name"
+        ],
+        "title": "GenerationInput",
+        "type": "object"
+      },
+      "Asset": {
+        "properties": {
+          "task_id": {
+            "default": "",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "asset_id": {
+            "default": "",
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "image_url": {
+            "default": "",
+            "title": "Image Url",
+            "type": "string"
+          },
+          "source_product_id": {
+            "default": "",
+            "title": "Source Product Id",
+            "type": "string"
+          },
+          "provider": {
+            "default": "",
+            "title": "Provider",
+            "type": "string"
+          },
+          "model": {
+            "default": "",
+            "title": "Model",
+            "type": "string"
+          },
+          "scene_type": {
+            "default": "white_bg",
+            "title": "Scene Type",
+            "type": "string"
+          },
+          "aspect_ratio": {
+            "default": "1:1",
+            "title": "Aspect Ratio",
+            "type": "string"
+          },
+          "size": {
+            "default": "1024x1024",
+            "title": "Size",
+            "type": "string"
+          },
+          "prompt_mode": {
+            "default": "structured",
+            "title": "Prompt Mode",
+            "type": "string"
+          },
+          "final_prompt": {
+            "default": "",
+            "title": "Final Prompt",
+            "type": "string"
+          },
+          "revised_prompt": {
+            "default": "",
+            "title": "Revised Prompt",
+            "type": "string"
+          },
+          "used_reference_image": {
+            "default": false,
+            "title": "Used Reference Image",
+            "type": "boolean"
+          },
+          "reference_image_resolved_url": {
+            "default": "",
+            "title": "Reference Image Resolved Url",
+            "type": "string"
+          },
+          "status": {
+            "default": "succeeded",
+            "enum": [
+              "pending",
+              "running",
+              "succeeded",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "error_code": {
+            "default": "",
+            "title": "Error Code",
+            "type": "string"
+          },
+          "error_message": {
+            "default": "",
+            "title": "Error Message",
+            "type": "string"
+          },
+          "latency_ms": {
+            "default": 0,
+            "title": "Latency Ms",
+            "type": "integer"
+          },
+          "created_at": {
+            "default": "",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "default": "",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "error_msg": {
+            "readOnly": true,
+            "title": "Error Msg",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error_msg"
+        ],
+        "title": "AssetResult",
+        "type": "object"
+      },
+      "SceneTemplate": {
+        "description": "Deterministic e-commerce visual scene template.",
+        "properties": {
+          "scene_type": {
+            "enum": [
+              "white_bg",
+              "lifestyle",
+              "social_poster",
+              "detail_banner"
+            ],
+            "title": "Scene Type",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "default_aspect_ratio": {
+            "default": "1:1",
+            "enum": [
+              "1:1",
+              "3:2",
+              "2:3",
+              "16:9",
+              "9:16"
+            ],
+            "title": "Default Aspect Ratio",
+            "type": "string"
+          },
+          "composition_directive": {
+            "title": "Composition Directive",
+            "type": "string"
+          },
+          "lighting_directive": {
+            "title": "Lighting Directive",
+            "type": "string"
+          },
+          "background_directive": {
+            "title": "Background Directive",
+            "type": "string"
+          },
+          "negative_constraints": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Negative Constraints",
+            "type": "array"
+          },
+          "recommended_use": {
+            "default": "",
+            "title": "Recommended Use",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scene_type",
+          "name",
+          "description",
+          "composition_directive",
+          "lighting_directive",
+          "background_directive"
+        ],
+        "title": "SceneTemplate",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      },
+      "Bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "QueryKey": {
+        "type": "apiKey",
+        "in": "query",
+        "name": "api_key"
+      }
+    }
+  }
+}

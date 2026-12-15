@@ -53,3 +53,7 @@ next-env.d.ts
 /node_modules.*-backup/
 *.log
 /.pnpm-store/
+/.data/
+/.venv/
+__pycache__/
+*.pyc

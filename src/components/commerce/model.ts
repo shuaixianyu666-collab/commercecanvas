@@ -1,5 +1,7 @@
 import { z } from "zod";
+import { catalogProductSchema } from "./catalog-result";
 import { productSchema } from "./product-result";
+import { generatedAssetMetaSchema } from "./vision-contract";
 import { templateSchema, textBlockSchema } from "@/lib/schema";
 
 export const demoProducts = [
@@ -33,9 +35,12 @@ export const demoProducts = [
 ];
 
 export const draftSchema = z.object({
+  assetSourceBlocks: z.record(z.string(), z.string()).default({}),
   brief: z.string(),
   budget: z.string(),
+  catalogProducts: z.record(z.string(), catalogProductSchema).default({}),
   category: z.string(),
+  generatedAssets: z.record(z.string(), generatedAssetMetaSchema).default({}),
   market: z.string(),
   researchProducts: z.record(z.string(), productSchema).default({}),
   template: templateSchema,

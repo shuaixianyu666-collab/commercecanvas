@@ -1,20 +1,49 @@
-import { resolveProducts } from "./resolve-products";
-import type { ResearchProduct } from "@/components/commerce/product-result";
-import { selectionRequest, parseFrame } from "@/components/commerce/cloud-contract";
+import {
+  buildCatalogSelectionQuery,
+  extractCatalogResult,
+} from "@/components/commerce/catalog-result";
+import type { CatalogProduct } from "@/components/commerce/catalog-result";
+import {
+  isAllowedRemoteOrigin,
+  selectionRequest,
+  parseFrame,
+} from "@/components/commerce/cloud-contract";
+
+const resolveCatalogReport = (
+  content: string | undefined,
+  report: string,
+  minPrice: number,
+  maxPrice: number,
+) => {
+  for (const text of new Set([content, report])) {
+    if (!text) {
+      continue;
+    }
+    try {
+      const { products } = extractCatalogResult(text, minPrice, maxPrice);
+      return { products, text };
+    } catch {
+      // A final frame may contain only a summary of the streamed report.
+    }
+  }
+  return null;
+};
 
 export const POST = async (request: Request) => {
   const url = new URL(request.url);
-  if (
-    process.env.NODE_ENV !== "development" ||
-    !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
-  ) {
-    return new Response("仅开放本地开发模式", { status: 403 });
-  }
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  const localHost = host && /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/u.test(host);
-  if (!localHost || (origin && origin !== `${url.protocol}//${host}`)) {
-    return new Response("来源不允许", { status: 403 });
+  if (!isAllowedRemoteOrigin(request)) {
+    if (
+      process.env.NODE_ENV !== "development" ||
+      !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
+    ) {
+      return new Response("仅开放本地开发模式", { status: 403 });
+    }
+    const origin = request.headers.get("origin");
+    const host = request.headers.get("host");
+    const localHost = host && /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/u.test(host);
+    if (!localHost || (origin && origin !== `${url.protocol}//${host}`)) {
+      return new Response("来源不允许", { status: 403 });
+    }
   }
   const input = selectionRequest.safeParse(await request.json().catch(() => null));
   if (!input.success) {
@@ -32,23 +61,13 @@ export const POST = async (request: Request) => {
   ) {
     return new Response("云端地址配置错误", { status: 503 });
   }
-  const criteria = {
-    ...input.data,
-    allow_sets: true,
-    category: "vase",
-    currency: "USD",
-    limit: 3,
-    material_family: "ceramic",
-    prefer_minimalist: true,
-    usage: "tabletop",
-  };
   const abort = new AbortController();
   try {
     const upstream = await fetch(
       `${base.replace(/\/$/u, "")}/runtimes/${name}/invocations/v1/chat/completions`,
       {
         body: JSON.stringify({
-          query: `请使用 commerce-product-research 技能，创建新请求文件并实际执行 recommend_products.py，参数严格为 ${JSON.stringify(criteria)}。不得修改预算、替换技能或编造结果。中文报告真实退出码、status、商品ID、名称、历史标价、套装数量、证据、警告与来源。无匹配如实报告。这是30条Amazon Reviews 2023历史样本，不代表实时售价或市场趋势。最后必须输出唯一的 <commerce-result>{"status":"ok或no_match","product_ids":["仅填写实际脚本返回的推荐商品ID，保持顺序"],"min_price":${criteria.min_price},"max_price":${criteria.max_price},"snapshot_id":"home-kitchen-ceramic-vases-30-20261203-v1"}</commerce-result>。无匹配用空数组，执行错误不要输出该标记。`,
+          query: buildCatalogSelectionQuery(input.data),
         }),
         headers: {
           Accept: "text/event-stream",
@@ -74,7 +93,11 @@ export const POST = async (request: Request) => {
         return reader.cancel();
       },
       async start(controller) {
-        const emit = (value: { type: string; text?: string; products?: ResearchProduct[] }) => {
+        const emit = (value: {
+          type: string;
+          text?: string;
+          catalogProducts?: CatalogProduct[];
+        }) => {
           if (!cancelled) {
             controller.enqueue(encoder.encode(`${JSON.stringify(value)}\n`));
           }
@@ -100,17 +123,30 @@ export const POST = async (request: Request) => {
                 emit({ text: event.content ?? "", type: "text" });
               }
               if (event?.event_type === "chat.final") {
-                try {
-                  const products = await resolveProducts(
-                    report,
-                    criteria.min_price,
-                    criteria.max_price,
-                  );
-                  emit({ products, type: "products" });
+                const result = resolveCatalogReport(
+                  event.content,
+                  report,
+                  input.data.min_price,
+                  input.data.max_price,
+                );
+                if (result) {
+                  if (
+                    result.text !== report &&
+                    (!report.trim() ||
+                      result.text
+                        .replaceAll(
+                          /<commerce-catalog-result>[\s\S]*?<\/commerce-catalog-result>/gu,
+                          "",
+                        )
+                        .trim().length > 0)
+                  ) {
+                    emit({ text: result.text, type: "report" });
+                  }
+                  emit({ catalogProducts: result.products, type: "catalog_products" });
                   emit({ type: "done" });
-                } catch {
+                } else {
                   emit({
-                    text: "报告已收到，但结构化结果或本地样本核对失败；未创建商品卡片。",
+                    text: "报告已收到，但结构化选品结果校验失败；未创建商品卡片。",
                     type: "error",
                   });
                 }

@@ -1,17 +1,26 @@
 import { NextResponse } from "next/server";
 
 import { negotiateMediaType, notAcceptableBody, withVaryAccept } from "@/lib/agent/accept";
+import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/commerce-auth";
 
 import type { NextRequest } from "next/server";
 
 /**
- * Markdown content negotiation, to the acceptmarkdown.com contract: one URL,
- * two representations. Pages render HTML unconditionally, so the proxy
- * rewrites Markdown-preferring requests to `/api/markdown/*` before they do.
- * <https://acceptmarkdown.com/recipes/nextjs>
+ * Auth gate + Markdown content negotiation.
  */
 
 const MARKDOWN_ROUTE_PREFIX = "/api/markdown";
+
+const buildPublicUrl = (request: NextRequest, pathname: string, search = "") => {
+  const proto =
+    request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
+    request.nextUrl.protocol.replace(":", "");
+  const host =
+    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+    request.headers.get("host") ||
+    request.nextUrl.host;
+  return new URL(`${pathname}${search}`, `${proto}://${host}`);
+};
 
 const markdownRewrite = (request: NextRequest, pathname: string) => {
   const url = request.nextUrl.clone();
@@ -22,8 +31,34 @@ const markdownRewrite = (request: NextRequest, pathname: string) => {
   return response;
 };
 
-export const proxy = (request: NextRequest) => {
-  const { pathname } = request.nextUrl;
+export const proxy = async (request: NextRequest) => {
+  const { pathname, search } = request.nextUrl;
+
+  if (pathname.startsWith("/api/auth/")) {
+    return NextResponse.next();
+  }
+
+  const session = await verifySessionToken(request.cookies.get(SESSION_COOKIE_NAME)?.value);
+
+  if (pathname === "/login") {
+    if (session) {
+      return NextResponse.redirect(buildPublicUrl(request, "/"));
+    }
+    return NextResponse.next();
+  }
+
+  if (pathname.startsWith("/api/commerce/")) {
+    if (!session) {
+      return NextResponse.json({ error: "请先登录工作台" }, { status: 401 });
+    }
+    return NextResponse.next();
+  }
+
+  if (!session) {
+    const nextTarget = `${pathname}${search}`;
+    const query = nextTarget && nextTarget !== "/" ? `?next=${encodeURIComponent(nextTarget)}` : "";
+    return NextResponse.redirect(buildPublicUrl(request, "/login", query));
+  }
 
   // The `<link rel="alternate">` target; a crawler following it may send no Accept at all.
   if (pathname.endsWith(".md")) {
@@ -32,40 +67,30 @@ export const proxy = (request: NextRequest) => {
   }
 
   const accept = request.headers.get("accept");
-  const chosen = negotiateMediaType(accept);
+  if (accept && /markdown/iu.test(accept)) {
+    const chosen = negotiateMediaType(accept);
 
-  if (chosen === "text/markdown") {
-    return markdownRewrite(request, pathname === "/" ? "" : pathname);
-  }
+    if (chosen === "text/markdown") {
+      return markdownRewrite(request, pathname === "/" ? "" : pathname);
+    }
 
-  if (chosen === null) {
-    return new Response(notAcceptableBody(accept), {
-      headers: {
-        "Cache-Control": "no-store",
-        "Content-Type": "text/plain; charset=utf-8",
-        Vary: "Accept",
-      },
-      status: 406,
-    });
+    if (chosen === null) {
+      return new Response(notAcceptableBody(accept), {
+        headers: {
+          "Cache-Control": "no-store",
+          "Content-Type": "text/plain; charset=utf-8",
+          Vary: "Accept",
+        },
+        status: 406,
+      });
+    }
   }
 
   return NextResponse.next();
 };
 
-/**
- * Only requests that can negotiate to Markdown invoke the proxy: a `.md` URL,
- * or an `Accept` naming markdown. Plain HTML views never pay for an invocation.
- * Case-insensitivity is spelled per character because Next and Vercel compile
- * `has` values to their own regex engines with no shared inline-flag support.
- * Excludes Next internals, route handlers, and eve's agent routes (`/eve/v1/*`).
- */
 export const config = {
   matcher: [
-    { source: "/((?!api/|_next/|_vercel/|_eve_internal/|eve/|favicon/).*\\.md)" },
-    {
-      has: [{ key: "accept", type: "header", value: ".*[Mm][Aa][Rr][Kk][Dd][Oo][Ww][Nn].*" }],
-      source:
-        "/((?!api/|_next/|_vercel/|_eve_internal/|eve/|favicon/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|og\\.jpg$).*)",
-    },
+    "/((?!_next/|_vercel/|_eve_internal/|eve/|favicon/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|og\\.jpg$|api/markdown/|api/auth/).*)",
   ],
 };
